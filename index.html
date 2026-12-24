@@ -1,268 +1,164 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8">
+<html><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>EcoCycle | Waste Recycling Marketplace</title>
+<title>EcoCycle</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial}
-body{background:#f3f7f3;color:#17251a}
-nav{background:#0d2b16;color:#fff;padding:14px 5%;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:20;flex-wrap:wrap;gap:10px}
-.logo{font-size:21px;font-weight:800}.logo span{color:#7ee787}
-.right{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.userBox{background:#1e7a3c;padding:8px 14px;border-radius:20px;font-size:13px;font-weight:700}
-.bell{position:relative;background:#1e7a3c;color:#fff;border:0;width:42px;height:42px;border-radius:50%;font-size:19px;cursor:pointer}
-.count{position:absolute;top:-4px;right:-4px;background:#ff3b30;color:#fff;font-size:11px;font-weight:800;min-width:20px;height:20px;border-radius:20px;display:flex;align-items:center;justify-content:center}
-.logout{background:#ff3b30;color:#fff;border:0;padding:9px 16px;border-radius:20px;font-weight:800;cursor:pointer}
-.hero{background:linear-gradient(135deg,#0d2b16,#1e7a3c,#35b558);color:#fff;padding:42px 5% 60px;text-align:center}
-.hero h1{font-size:38px}.hero h1 span{color:#b7ffbe}.hero p{margin:12px auto;max-width:640px;opacity:.92;line-height:1.6}
-.wrap{max-width:1120px;margin:auto;padding:0 16px 40px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:-30px}
-.stat{background:#fff;border-radius:16px;padding:18px;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.09)}
-.stat b{font-size:24px;color:#1e7a3c;display:block}.stat span{font-size:11px;color:#68756b;text-transform:uppercase}
-.grid2{display:grid;grid-template-columns:380px 1fr;gap:18px;margin-top:20px;align-items:start}
-.card{background:#fff;border-radius:18px;padding:22px;box-shadow:0 6px 20px rgba(0,0,0,.07);margin-top:18px}
-.sub{font-size:13px;color:#6b7a6e;margin:6px 0 8px;line-height:1.5}
-label{font-size:13px;font-weight:700;display:block;margin-top:12px}
-input,select{width:100%;padding:12px;margin-top:6px;border:1px solid #d9e2da;border-radius:10px;font-size:15px}
-.btn{width:100%;margin-top:16px;background:#1e7a3c;color:#fff;border:0;padding:13px;border-radius:10px;font-weight:800;cursor:pointer}
-.wa{width:100%;margin-top:10px;background:#25D366;color:#fff;border:0;padding:13px;border-radius:10px;font-weight:800;cursor:pointer;display:none}
-.calc{margin-top:14px;background:#fff7dd;border:1px solid #ffe49a;color:#8a5a00;padding:13px;border-radius:12px;text-align:center;font-weight:800}
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
-.filters button{background:#e7f4e9;color:#14532d;border:0;padding:9px 15px;border-radius:30px;font-weight:700;cursor:pointer}
-.filters button.active{background:#1e7a3c;color:#fff}
-.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:15px}
-.item{border:1px solid #e3ece4;border-radius:16px;overflow:hidden;background:#fff}
-.thumb{height:105px;background:#e8f7ea;display:flex;align-items:center;justify-content:center;font-size:21px;font-weight:900;color:#1e7a3c}
-.body{padding:16px}.badge{background:#dcf5e0;color:#14532d;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:800}
-.meta{font-size:13px;color:#68756b;line-height:1.65}
-.sellerBox{background:#f3f7f3;border:1px solid #e3ece4;border-radius:12px;padding:11px;margin-top:11px;font-size:13px;line-height:1.7}
-.price{font-size:23px;font-weight:900;color:#1e7a3c;margin:8px 0}
-.buy{width:100%;background:#ff8a00;color:#fff;border:0;padding:12px;border-radius:9px;font-weight:800;cursor:pointer}
-.del{width:100%;background:#fff0f0;color:#c62828;border:0;padding:8px;border-radius:9px;margin-top:7px;cursor:pointer;font-weight:700}
-.noti,.order{border:1px solid #e3ece4;border-left:5px solid #1e7a3c;border-radius:12px;padding:14px;margin-bottom:11px;background:#fbfffb}
-.noti.unread{background:#e8f7ea;border-left-color:#ff8a00}.order{border-left-color:#ff8a00}
-.status{float:right;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:800;background:#fff3cd;color:#856404}
-.status.Accepted{background:#d1ecf1;color:#0c5460}.status.Completed{background:#d4edda;color:#155724}
-.order button{border:0;padding:8px 14px;border-radius:8px;font-weight:700;cursor:pointer;margin:9px 6px 0 0}
-.accept{background:#1e7a3c;color:#fff}.complete{background:#0d2b16;color:#fff}.cancel{background:#ffebee;color:#c62828}
-.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:99;align-items:center;justify-content:center;padding:16px}
-.modalBox{background:#fff;border-radius:18px;padding:24px;width:100%;max-width:430px;max-height:92vh;overflow:auto}
-.close{float:right;background:#eee;border:0;width:34px;height:34px;border-radius:50%;font-size:18px;cursor:pointer}
-.summary{background:#e8f7ea;padding:14px;border-radius:12px;margin-top:14px;line-height:1.7;font-size:14px}
-.rates{margin-top:18px;display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
-.rate{background:#0d2b16;color:#fff;border-radius:14px;padding:16px;text-align:center}
-.rate b{display:block;font-size:20px;color:#7ee787;margin-top:4px}
-.toast{display:none;position:fixed;left:16px;right:16px;bottom:16px;background:#0d2b16;color:#fff;padding:15px;border-radius:14px;z-index:100;font-weight:700}
-footer{text-align:center;padding:24px;color:#68756b;font-size:13px}
-.loginPage{min-height:100vh;background:linear-gradient(135deg,#0d2b16,#1e7a3c,#35b558);display:flex;align-items:center;justify-content:center;padding:18px}
-.loginCard{background:#fff;width:100%;max-width:440px;border-radius:22px;padding:28px;box-shadow:0 20px 50px rgba(0,0,0,.3)}
-.loginCard h1{text-align:center;color:#0d2b16}.loginCard h1 span{color:#1e7a3c}
-.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:18px 0}
-.tabs button{padding:12px;border:0;border-radius:10px;font-weight:800;cursor:pointer;background:#e7f4e9;color:#14532d}
-.tabs button.active{background:#1e7a3c;color:#fff}
-.roleTabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
-.roleTabs button{padding:14px;border:2px solid #d9e2da;border-radius:12px;background:#fff;font-weight:800;cursor:pointer}
-.roleTabs button.active{border-color:#1e7a3c;background:#e8f7ea;color:#14532d}
-.demo{background:#fff7dd;border:1px solid #ffe49a;border-radius:12px;padding:13px;margin-top:16px;font-size:13px;line-height:1.8}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{background:#eef6ee;color:#17251a}
+nav{background:#0d2b16;color:#fff;padding:14px 5%;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.logo{font-size:21px;font-weight:bold}.logo span{color:#7ee787}
+button{cursor:pointer;border:0;border-radius:10px;padding:11px 16px;font-weight:bold}
+.green{background:#1e7a3c;color:#fff}.orange{background:#ff8a00;color:#fff;width:100%}
+.red{background:#ff3b30;color:#fff}.light{background:#e7f4e9;color:#14532d}
+.hero{background:linear-gradient(135deg,#0d2b16,#35b558);color:#fff;padding:38px 5%;text-align:center}
+.wrap{max-width:1100px;margin:auto;padding:16px}
+.card{background:#fff;border-radius:16px;padding:20px;margin-top:16px;box-shadow:0 5px 18px rgba(0,0,0,.08)}
+input,select{width:100%;padding:12px;margin:6px 0 12px;border:1px solid #ccc;border-radius:10px}
+label{font-size:13px;font-weight:bold}
+.grid{display:grid;grid-template-columns:360px 1fr;gap:16px}
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.item{border:1px solid #ddd;border-radius:14px;padding:16px}
+.thumb{background:#e8f7ea;height:80px;display:flex;align-items:center;justify-content:center;font-weight:bold;color:#1e7a3c;border-radius:10px;margin-bottom:10px}
+.box{background:#f3f7f3;padding:10px;border-radius:10px;font-size:13px;line-height:1.7;margin:10px 0}
+.price{font-size:22px;font-weight:bold;color:#1e7a3c;margin:8px 0}
+.noti,.order{border-left:5px solid #1e7a3c;background:#fbfffb;padding:13px;margin-bottom:10px;border-radius:10px}
+.login{min-height:100vh;background:linear-gradient(135deg,#0d2b16,#35b558);display:flex;align-items:center;justify-content:center;padding:16px}
+.loginCard{background:#fff;max-width:430px;width:100%;border-radius:20px;padding:26px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0}
+.active{background:#1e7a3c!important;color:#fff!important}
 .hidden{display:none}
-@media(max-width:820px){.stats{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}.rates{grid-template-columns:1fr 1fr}.hero h1{font-size:30px}}
+.demo{background:#fff7dd;padding:12px;border-radius:10px;font-size:13px;line-height:1.8;margin-top:14px}
+@media(max-width:800px){.grid{grid-template-columns:1fr}}
 </style></head><body>
 
-<div id="loginPage" class="loginPage"><div class="loginCard">
-<h1>Eco<span>Cycle</span></h1>
-<p class="sub" style="text-align:center">Waste Recycling Marketplace<br>Seller and Receiver Login</p>
+<div id="loginPage" class="login"><div class="loginCard">
+<h1 style="text-align:center">Eco<span style="color:#1e7a3c">Cycle</span></h1>
+<p style="text-align:center;color:#666;margin-top:6px">Waste Recycling Marketplace</p>
 <div class="tabs">
-<button id="loginTab" class="active" onclick="showAuth('login')">Login</button>
-<button id="registerTab" onclick="showAuth('register')">Register</button>
+<button id="loginTab" class="active" onclick="setMode('login')">Login</button>
+<button id="regTab" class="light" onclick="setMode('register')">Register</button>
 </div>
-<label>I am a</label>
-<div class="roleTabs">
-<button id="sellerRoleBtn" class="active" onclick="setAuthRole('Seller')">Seller<br><small>I want to sell waste</small></button>
-<button id="receiverRoleBtn" onclick="setAuthRole('Receiver')">Receiver<br><small>I want to buy / pickup</small></button>
+<div class="tabs">
+<button id="sellerBtn" class="active" onclick="setRole('Seller')">Seller</button>
+<button id="receiverBtn" class="light" onclick="setRole('Receiver')">Receiver</button>
 </div>
-<div id="registerFields" class="hidden">
-<label>Full Name</label><input id="regName" placeholder="Your full name">
-<label>Mobile Number</label><input id="regPhone" placeholder="10-digit mobile number">
-<label>City</label><input id="regCity" placeholder="Your city">
+<div id="regFields" class="hidden">
+<label>Full Name</label><input id="regName">
+<label>Mobile</label><input id="regPhone">
+<label>City</label><input id="regCity">
 </div>
-<label>Username</label><input id="authUsername" placeholder="Enter username">
-<label>Password</label><input id="authPassword" type="password" placeholder="Enter password">
-<button class="btn" id="authBtn" onclick="doAuth()">Login as Seller</button>
-<div class="demo"><b>Demo Accounts for Viva:</b><br>
-Seller: username <b>seller1</b> , password <b>1234</b><br>
-Receiver: username <b>receiver1</b> , password <b>1234</b></div>
+<label>Username</label><input id="username" value="seller1">
+<label>Password</label><input id="password" type="password" value="1234">
+<button class="green" style="width:100%" id="authBtn" onclick="doAuth()">Login as Seller</button>
+<div class="demo">Seller: <b>seller1 / 1234</b><br>Receiver: <b>receiver1 / 1234</b></div>
 </div></div>
 
-<div id="appPage" class="hidden">
+<div id="app" class="hidden">
 <nav><div class="logo">Eco<span>Cycle</span></div>
-<div class="right"><div class="userBox" id="userBox"></div>
-<button class="bell" onclick="openNotifications()">&#128276;<span class="count" id="bellCount">0</span></button>
-<button class="logout" onclick="logout()">Logout</button></div></nav>
-
-<section class="hero"><h1>Turn Waste Into <span>Wealth</span></h1>
-<p id="heroText"></p></section>
-
+<div><span id="userBox"></span> <button class="red" onclick="logout()">Logout</button></div></nav>
+<div class="hero"><h1>Turn Waste Into Wealth</h1><p id="heroText"></p></div>
 <div class="wrap">
-<div class="stats">
-<div class="stat"><b id="sItems">0</b><span>Active Listings</span></div>
-<div class="stat"><b id="sKg">0 kg</b><span>Waste Listed</span></div>
-<div class="stat"><b id="sValue">Rs.0</b><span>Market Value</span></div>
-<div class="stat"><b id="sOrders">0</b><span>Total Orders</span></div>
-</div>
-
-<div class="card" id="profileCard"></div>
-
-<div class="card" id="notiCard"><h2 id="notiTitle">Notifications</h2>
-<p class="sub" id="roleText"></p><div id="notiList"></div>
-<button class="btn" style="background:#eee;color:#333" onclick="clearNotifications()">Clear Notifications</button></div>
-
-<div class="grid2">
-<div class="card" id="sellCard"><h2>Sell Your Waste</h2>
-<p class="sub">Only Seller can publish. Receiver will get notification instantly.</p>
-<label>Item Title</label><input id="title" placeholder="e.g. Plastic Bottles Bundle">
-<label>Category</label><select id="cat" onchange="calculatePrice()">
+<div class="card" id="profile"></div>
+<div class="card"><h2 id="notiTitle">Notifications</h2><br><div id="notiList"></div></div>
+<div class="grid">
+<div class="card" id="sellCard"><h2>Sell Your Waste</h2><br>
+<label>Item Title</label><input id="title" placeholder="Plastic Bottles">
+<label>Category</label><select id="cat" onchange="calc()">
 <option>Plastic</option><option>Paper</option><option>Metal</option><option>E-Waste</option><option>Glass</option></select>
-<label>Weight (kg)</label><input id="weight" type="number" placeholder="e.g. 10" oninput="calculatePrice()">
-<label>Receiver WhatsApp Number</label><input id="receiverPhone" placeholder="Receiver 10-digit number">
-<div class="calc" id="calcBox">Enter weight to see your earnings</div>
-<button class="btn" onclick="addListing()">Publish Listing</button>
-<button class="wa" id="waBtn" onclick="sendWhatsApp()">Send Notification to Receiver on WhatsApp</button></div>
-
-<div class="card"><h2>Live Marketplace</h2>
-<p class="sub">All seller listings with full seller details.</p>
-<input id="search" placeholder="Search items, city or seller" oninput="render()">
-<div class="filters" id="filters"></div><div class="items" id="list"></div></div>
+<label>Weight kg</label><input id="weight" type="number" oninput="calc()">
+<label>Receiver WhatsApp</label><input id="receiverPhone" placeholder="10 digit number">
+<div class="box" id="calcBox">Enter weight</div>
+<button class="green" style="width:100%" onclick="publish()">Publish Listing</button>
+<button id="waBtn" class="hidden" style="width:100%;background:#25D366;color:#fff;margin-top:10px" onclick="sendWA()">Send to Receiver on WhatsApp</button>
 </div>
-
-<div class="card" id="orders"><h2>Pickup Requests / Orders</h2>
-<p class="sub" id="orderSub"></p><div id="orderList"></div></div>
-<div class="rates" id="rates"></div>
+<div class="card"><h2>Live Marketplace</h2><br>
+<input id="search" placeholder="Search item, seller, city" oninput="render()">
+<div class="items" id="list"></div></div>
 </div>
-<footer>EcoCycle 2026 | SBC Project | Waste Recycling Marketplace</footer>
-</div>
-
-<div class="toast" id="toast"></div>
-<div class="modal" id="buyModal"><div class="modalBox">
-<button class="close" onclick="closeBuy()">X</button>
-<h2>Buy This Item</h2><p class="sub">Receiver details are taken from your login account.</p>
-<div class="summary" id="buySummary"></div>
-<label>Pickup Address</label><input id="buyerAddress" placeholder="House, Area, City">
-<label>Pickup Date</label><input id="pickupDate" type="date">
-<button class="btn" style="background:#ff8a00" onclick="confirmOrder()">Confirm Order</button>
+<div class="card"><h2>Orders / Pickup Requests</h2><br><div id="orderList"></div></div>
 </div></div>
 
 <script>
 var rates={Plastic:15,Paper:12,Metal:35,"E-Waste":50,Glass:8};
-var authMode="login",authRole="Seller",activeFilter="All",buyingIndex=null,lastItem=null;
-var users=JSON.parse(localStorage.getItem("ecoUsers")||"[]");
-var listings=JSON.parse(localStorage.getItem("ecoLoginListings")||"[]");
-var orders=JSON.parse(localStorage.getItem("ecoLoginOrders")||"[]");
-var notifications=JSON.parse(localStorage.getItem("ecoLoginNoti")||"[]");
-var currentUser=JSON.parse(localStorage.getItem("ecoCurrentUser")||"null");
-
-if(users.length===0){
-users=[
+var mode="login",role="Seller",last=null;
+var users=JSON.parse(localStorage.getItem("u2")||"[]");
+var items=JSON.parse(localStorage.getItem("i2")||"[]");
+var orders=JSON.parse(localStorage.getItem("o2")||"[]");
+var notis=JSON.parse(localStorage.getItem("n2")||"[]");
+var me=JSON.parse(localStorage.getItem("me2")||"null");
+if(!users.length){users=[
 {name:"Rahul Patil",username:"seller1",password:"1234",role:"Seller",phone:"98XXX XXXXX",city:"Jamkhandi"},
 {name:"Priya Sharma",username:"seller2",password:"1234",role:"Seller",phone:"98XXX XXXXX",city:"Belagavi"},
 {name:"Suresh Kumar",username:"seller3",password:"1234",role:"Seller",phone:"98XXX XXXXX",city:"Hubballi"},
-{name:"Amit Receiver",username:"receiver1",password:"1234",role:"Receiver",phone:"98XXX XXXXX",city:"Bidar"}
-];saveData();}
-if(listings.length===0){
-listings=[
-{title:"Plastic Bottles Bundle",cat:"Plastic",weight:25,seller:"Rahul Patil",sellerUsername:"seller1",phone:"98XXX XXXXX",city:"Jamkhandi"},
-{title:"Old Newspapers and Books",cat:"Paper",weight:40,seller:"Priya Sharma",sellerUsername:"seller2",phone:"98XXX XXXXX",city:"Belagavi"},
-{title:"Iron Scrap Material",cat:"Metal",weight:80,seller:"Suresh Kumar",sellerUsername:"seller3",phone:"98XXX XXXXX",city:"Hubballi"},
-{title:"Old Mobile and Laptop Parts",cat:"E-Waste",weight:6,seller:"Rahul Patil",sellerUsername:"seller1",phone:"98XXX XXXXX",city:"Jamkhandi"},
-{title:"Glass Bottles Collection",cat:"Glass",weight:30,seller:"Priya Sharma",sellerUsername:"seller2",phone:"98XXX XXXXX",city:"Belagavi"}
-];saveData();}
-
-function saveData(){
-localStorage.setItem("ecoUsers",JSON.stringify(users));
-localStorage.setItem("ecoLoginListings",JSON.stringify(listings));
-localStorage.setItem("ecoLoginOrders",JSON.stringify(orders));
-localStorage.setItem("ecoLoginNoti",JSON.stringify(notifications));
-localStorage.setItem("ecoCurrentUser",JSON.stringify(currentUser));}
-function money(n){return "Rs."+n.toLocaleString("en-IN");}
-function showToast(msg){var t=document.getElementById("toast");t.textContent=msg;t.style.display="block";setTimeout(function(){t.style.display="none";},4500);}
-function showAuth(mode){authMode=mode;
-document.getElementById("loginTab").className=(mode==="login"?"active":"");
-document.getElementById("registerTab").className=(mode==="register"?"active":"");
-document.getElementById("registerFields").className=(mode==="register"?"":"hidden");
-updateAuthBtn();}
-function setAuthRole(role){authRole=role;
-document.getElementById("sellerRoleBtn").className=(role==="Seller"?"active":"");
-document.getElementById("receiverRoleBtn").className=(role==="Receiver"?"active":"");
-updateAuthBtn();}
-function updateAuthBtn(){document.getElementById("authBtn").textContent=(authMode==="login"?"Login as ":"Register as ")+authRole;}
+{name:"Amit Receiver",username:"receiver1",password:"1234",role:"Receiver",phone:"98XXX XXXXX",city:"Bidar"}];save();}
+if(!items.length){items=[
+{title:"Plastic Bottles Bundle",cat:"Plastic",weight:25,seller:"Rahul Patil",su:"seller1",phone:"98XXX XXXXX",city:"Jamkhandi"},
+{title:"Old Newspapers",cat:"Paper",weight:40,seller:"Priya Sharma",su:"seller2",phone:"98XXX XXXXX",city:"Belagavi"},
+{title:"Iron Scrap",cat:"Metal",weight:80,seller:"Suresh Kumar",su:"seller3",phone:"98XXX XXXXX",city:"Hubballi"}];save();}
+function save(){localStorage.setItem("u2",JSON.stringify(users));localStorage.setItem("i2",JSON.stringify(items));localStorage.setItem("o2",JSON.stringify(orders));localStorage.setItem("n2",JSON.stringify(notis));localStorage.setItem("me2",JSON.stringify(me));}
+function money(n){return "Rs."+n;}
+function setMode(m){mode=m;document.getElementById("loginTab").className=m=="login"?"active":"light";document.getElementById("regTab").className=m=="register"?"active":"light";document.getElementById("regFields").className=m=="register"?"":"hidden";btn();}
+function setRole(r){role=r;document.getElementById("sellerBtn").className=r=="Seller"?"active":"light";document.getElementById("receiverBtn").className=r=="Receiver"?"active":"light";btn();
+document.getElementById("username").value=r=="Seller"?"seller1":"receiver1";}
+function btn(){document.getElementById("authBtn").innerHTML=(mode=="login"?"Login as ":"Register as ")+role;}
 function doAuth(){
-var username=document.getElementById("authUsername").value.trim().toLowerCase();
-var password=document.getElementById("authPassword").value.trim();
-if(!username||!password){alert("Enter username and password.");return;}
-if(authMode==="register"){
-var name=document.getElementById("regName").value.trim();
-var phone=document.getElementById("regPhone").value.trim();
-var city=document.getElementById("regCity").value.trim();
-if(!name||!phone||!city){alert("Enter full name, mobile and city.");return;}
-for(var i=0;i<users.length;i++){if(users[i].username===username){alert("Username already exists.");return;}}
-var newUser={name:name,username:username,password:password,role:authRole,phone:phone,city:city};
-users.push(newUser);currentUser=newUser;saveData();openApp();
-alert("Registration successful. Welcome "+name);return;}
+var u=document.getElementById("username").value.trim().toLowerCase();
+var p=document.getElementById("password").value.trim();
+if(mode=="register"){
+var name=document.getElementById("regName").value.trim(),phone=document.getElementById("regPhone").value.trim(),city=document.getElementById("regCity").value.trim();
+if(!name||!phone||!city||!u||!p){alert("Sab detail bharo");return;}
+for(var i=0;i<users.length;i++)if(users[i].username==u){alert("Username already hai");return;}
+me={name:name,username:u,password:p,role:role,phone:phone,city:city};users.push(me);save();openApp();return;}
 for(var i=0;i<users.length;i++){
-if(users[i].username===username&&users[i].password===password){
-if(users[i].role!==authRole){alert("Ye account "+users[i].role+" ka hai. Upar "+users[i].role+" select karo.");return;}
-currentUser=users[i];saveData();openApp();return;}}
-alert("Wrong username or password.");}
-function logout(){currentUser=null;saveData();
-document.getElementById("appPage").className="hidden";
-document.getElementById("loginPage").className="loginPage";}
-function openApp(){
-document.getElementById("loginPage").className="hidden";
-document.getElementById("appPage").className="";
-render();calculatePrice();}
-function calculatePrice(){
-var c=document.getElementById("cat").value;
-var w=Number(document.getElementById("weight").value)||0;
-document.getElementById("calcBox").textContent=w?w+" kg x "+money(rates[c])+"/kg = "+money(w*rates[c])+" earnings":"Enter weight to see your earnings";}
-function addListing(){
-if(!currentUser||currentUser.role!=="Seller"){alert("Only Seller can publish.");return;}
-var title=document.getElementById("title").value.trim();
-var cat=document.getElementById("cat").value;
-var weight=Number(document.getElementById("weight").value);
-if(!title||!weight){alert("Please enter item title and weight.");return;}
-var item={title:title,cat:cat,weight:weight,seller:currentUser.name,sellerUsername:currentUser.username,phone:currentUser.phone,city:currentUser.city};
-listings.unshift(item);lastItem=item;
-notifications.unshift({forRole:"Receiver",message:"New item published: "+title+" ("+cat+")",detail:weight+" kg | "+money(weight*rates[cat])+" | Seller: "+currentUser.name+" | Mobile: "+currentUser.phone+" | City: "+currentUser.city,time:new Date().toLocaleString(),read:false});
-saveData();render();
-document.getElementById("waBtn").style.display="block";
-showToast("Receiver notified: "+title);
-alert("Listing published. Receiver notification created.");
-document.getElementById("title").value="";document.getElementById("weight").value="";calculatePrice();}
-function sendWhatsApp(){
-if(!lastItem){alert("First publish an item.");return;}
-var r=document.getElementById("receiverPhone").value.replace(/\D/g,"");
-if(r.length===10)r="91"+r;
-if(r.length<12){alert("Enter receiver WhatsApp number first.");return;}
-var msg="EcoCycle - New Waste Listing\n\nItem: "+lastItem.title+"\nCategory: "+lastItem.cat+"\nWeight: "+lastItem.weight+" kg\nAmount: "+money(lastItem.weight*rates[lastItem.cat])+"\nSeller: "+lastItem.seller+"\nSeller Mobile: "+lastItem.phone+"\nCity: "+lastItem.city+"\n\nPlease login as Receiver and request pickup.";
-window.open("https://wa.me/"+r+"?text="+encodeURIComponent(msg),"_blank");}
-function myNotifications(){var arr=[];for(var i=0;i<notifications.length;i++){if(notifications[i].forRole===currentUser.role)arr.push(notifications[i]);}return arr;}
-function openNotifications(){
-for(var i=0;i<notifications.length;i++){if(notifications[i].forRole===currentUser.role)notifications[i].read=true;}
-saveData();render();document.getElementById("notiCard").scrollIntoView({behavior:"smooth"});}
-function clearNotifications(){var arr=[];for(var i=0;i<notifications.length;i++){if(notifications[i].forRole!==currentUser.role)arr.push(notifications[i]);}notifications=arr;saveData();render();}
-function openBuy(i){
-if(currentUser.role!=="Receiver"){alert("Only Receiver can buy.");return;}
-buyingIndex=i;var d=listings[i];
-document.getElementById("buySummary").innerHTML="<b>"+d.title+"</b><br>Weight: "+d.weight+" kg | "+money(rates[d.cat])+"/kg<br><b>Seller Details:</b><br>Name: "+d.seller+"<br>Mobile: "+d.phone+"<br>City: "+d.city+"<br><b>Receiver:</b> "+currentUser.name+" ("+currentUser.phone+")<br><b>Total Payable: "+money(d.weight*rates[d.cat])+"</b>";
-document.getElementById("buyModal").style.display="flex";}
-function closeBuy(){document.getElementById("buyModal").style.display="none";}
-function confirmOrder(){
-var address=document.getElementById("buyerAddress").value.trim();
-var date=document.getElementById("pickupDate").value||"Not selected";
-if(!address){alert("Please enter pickup address.");return;}
-var d=listings[buyingIndex];
-orders.unshift({orderId:"ECO"+Date.now().toString().slice(-6),item:d.title,cat:d.cat,weight:d.weight,amount:d.weight*rates[d.cat],seller:d.seller,sellerUsername:d.sellerUsername,sellerPhone:d.phone,city:d.city,buyer:currentUser.name,buyerUsername:currentUser.username,buyerPhone:currentUser.phone,address:address,date:date,status:"Pending"});
-notifications.unshift({forRole:"Seller",message:"Receiver placed an order: "+d.title,detail:"Receiver: "+currentUser.name+" | Mobile: "+currentUser.phone+" | Amount: "+money(d.weight*rates[d.cat]),time:new Date().toLocaleString(),read:false});
-saveData();render();closeBuy();showToast("Order confirmed. Seller notified.");
-document.getElementById("orders").scrollIntoView({behavior:"smooth"});}
-function updateStatus(i,s){orders[i].status=s;saveData();render();}
-function cancelOrder(i){if(confirm("Cancel this order?")){orders.splice(i,1);saveData();render();}}
-function deleteListing(i){if(confirm("Delete this listing?")){list
+if(users[i].username==u&&users[i].password==p){
+if(users[i].role!=role){alert("Ye "+users[i].role+" account hai, upar "+users[i].role+" dabao");return;}
+me=users[i];save();openApp();return;}}
+alert("Wrong username or password");}
+function openApp(){document.getElementById("loginPage").className="hidden";document.getElementById("app").className="";render();calc();}
+function logout(){me=null;save();location.reload();}
+function calc(){var c=document.getElementById("cat").value,w=+document.getElementById("weight").value||0;
+document.getElementById("calcBox").innerHTML=w?w+" kg x "+money(rates[c])+" = "+money(w*rates[c]):"Enter weight";}
+function publish(){
+var t=document.getElementById("title").value.trim(),c=document.getElementById("cat").value,w=+document.getElementById("weight").value;
+if(!t||!w){alert("Title aur weight bharo");return;}
+last={title:t,cat:c,weight:w,seller:me.name,su:me.username,phone:me.phone,city:me.city};
+items.unshift(last);
+notis.unshift({forRole:"Receiver",msg:"New item: "+t,detail:w+" kg | "+money(w*rates[c])+" | Seller: "+me.name+" | "+me.phone+" | "+me.city});
+save();render();document.getElementById("waBtn").className="";
+alert("Publish ho gaya, Receiver ko notification gaya");}
+function sendWA(){var r=document.getElementById("receiverPhone").value.replace(/\D/g,"");
+if(r.length==10)r="91"+r;if(r.length<12){alert("Receiver number bharo");return;}
+var m="EcoCycle New Item\n"+last.title+"\n"+last.weight+" kg\n"+money(last.weight*rates[last.cat])+"\nSeller: "+last.seller+" "+last.phone;
+window.open("https://wa.me/"+r+"?text="+encodeURIComponent(m));}
+function buy(i){var d=items[i],addr=prompt("Pickup address likho");if(!addr)return;
+orders.unshift({item:d.title,weight:d.weight,amount:d.weight*rates[d.cat],seller:d.seller,su:d.su,sphone:d.phone,city:d.city,buyer:me.name,bu:me.username,bphone:me.phone,addr:addr,status:"Pending"});
+notis.unshift({forRole:"Seller",msg:"Order aaya: "+d.title,detail:"Receiver: "+me.name+" | "+me.phone+" | "+money(d.weight*rates[d.cat])});
+save();render();alert("Order confirm, Seller ko notification gaya");}
+function status(i,s){orders[i].status=s;save();render();}
+function del(i){items.splice(i,1);save();render();}
+function render(){
+document.getElementById("userBox").innerHTML=me.role+": "+me.name+" ";
+document.getElementById("heroText").innerHTML="Welcome "+me.name+" ("+me.role+")";
+document.getElementById("profile").innerHTML="<h2>My Profile</h2><div class='box'>Name: "+me.name+"<br>Role: "+me.role+"<br>Username: "+me.username+"<br>Mobile: "+me.phone+"<br>City: "+me.city+"</div>";
+document.getElementById("sellCard").style.display=me.role=="Seller"?"block":"none";
+document.getElementById("notiTitle").innerHTML=me.role+" Notifications";
+var nh="";for(var i=0;i<notis.length;i++)if(notis[i].forRole==me.role)nh+="<div class='noti'><b>"+notis[i].msg+"</b><br>"+notis[i].detail+"</div>";
+document.getElementById("notiList").innerHTML=nh||"No notifications yet";
+var q=document.getElementById("search").value.toLowerCase(),lh="";
+for(var i=0;i<items.length;i++){var d=items[i];
+if(q&&(d.title+d.seller+d.city).toLowerCase().indexOf(q)<0)continue;
+lh+="<div class='item'><div class='thumb'>"+d.cat+"</div><h3>"+d.title+"</h3><p>"+d.weight+" kg | "+money(rates[d.cat])+"/kg</p><div class='box'><b>Seller Details</b><br>Name: "+d.seller+"<br>Mobile: "+d.phone+"<br>City: "+d.city+"</div><div class='price'>"+money(d.weight*rates[d.cat])+"</div>";
+if(me.role=="Receiver")lh+="<button class='orange' onclick='buy("+i+")'>Buy / Pickup</button>";
+if(me.role=="Seller"&&d.su==me.username)lh+="<button onclick='del("+i+")' style='width:100%;background:#ffecec;color:red'>Delete</button>";
+lh+="</div>";}
+document.getElementById("list").innerHTML=lh||"No items";
+var oh="";for(var i=0;i<orders.length;i++){var o=orders[i];
+if(me.role=="Seller"&&o.su!=me.username)continue;
+if(me.role=="Receiver"&&o.bu!=me.username)continue;
+oh+="<div class='order'><b>"+o.item+"</b> - "+o.status+"<br>"+o.weight+" kg | "+money(o.amount)+"<br>Seller: "+o.seller+" ("+o.sphone+") "+o.city+"<br>Receiver: "+o.buyer+" ("+o.bphone+")<br>Address: "+o.addr;
+if(me.role=="Seller"&&o.status=="Pending")oh+="<br><button class='green' onclick='status("+i+",\"Accepted\")'>Accept</button>";
+if(me.role=="Seller"&&o.status=="Accepted")oh+="<br><button class='green' onclick='status("+i+",\"Completed\")'>Completed</button>";
+oh+="</div>";}
+document.getElementById("orderList").innerHTML=oh||"No orders yet";}
+if(me)openApp();
+</script></body></html>
