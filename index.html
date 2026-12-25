@@ -3,14 +3,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>EcoCycle - Waste Recycling Marketplace</title>
 <style>
-*{box-sizing:border-box;font-family:Arial}body{margin:0;background:#eef7f0}
-header{background:#16a34a;color:#fff;padding:18px;text-align:center}
+*{box-sizing:border-box;font-family:Arial,sans-serif}body{margin:0;background:#eef7f0}
+header{background:#16a34a;color:#fff;padding:20px;text-align:center}
 .wrap{max-width:1000px;margin:auto;padding:15px}
 .card{background:#fff;padding:20px;border-radius:14px;margin:15px 0;box-shadow:0 2px 10px #0002}
 input,select,textarea,button{width:100%;padding:12px;margin:7px 0;border-radius:8px;border:1px solid #ccc;font-size:16px}
 button{background:#16a34a;color:#fff;border:0;font-weight:bold;cursor:pointer}
 .blue{background:#2563eb}.red{background:#dc2626}.gray{background:#555}
-.tabs{display:flex;gap:10px}.tabs button{opacity:.5}.tabs button.on{opacity:1}
+.tabs{display:flex;gap:10px}.tabs button{opacity:.45}.tabs button.on{opacity:1}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:15px}
 .item{border:1px solid #ddd;border-radius:12px;padding:15px}
 .badge{background:#dcfce7;padding:4px 9px;border-radius:20px;font-size:13px}
@@ -19,25 +19,25 @@ button{background:#16a34a;color:#fff;border:0;font-weight:bold;cursor:pointer}
 <header><h1>♻️ EcoCycle</h1><p>Waste Recycling Marketplace</p></header>
 <div class="wrap">
 
-<div id="auth" class="card">
+<div id="authBox" class="card">
 <h2 id="authTitle">Login</h2>
 <div class="tabs">
 <button id="tabSeller" onclick="setRole('seller')">Seller</button>
 <button id="tabBuyer" onclick="setRole('buyer')">Buyer</button>
 </div>
 <div id="regFields" class="hidden">
-<input id="name" placeholder="Full Name">
-<input id="phone" placeholder="WhatsApp Number with country code e.g. 919876543210">
-<input id="address" placeholder="Address / Location">
+<input id="uname" placeholder="Full Name">
+<input id="uphone" placeholder="WhatsApp Number with country code e.g. 919876543210">
+<input id="uaddress" placeholder="Address / Location">
 </div>
-<input id="email" placeholder="Email">
-<input id="pass" type="password" placeholder="Password">
-<button onclick="submitAuth()">Login</button>
-<button class="gray" onclick="toggleAuth()" id="toggleBtn">New user? Register</button>
+<input id="uemail" placeholder="Email">
+<input id="upass" type="password" placeholder="Password">
+<button id="submitBtn" onclick="submitAuth()">Login</button>
+<button class="gray" id="toggleBtn" onclick="toggleAuth()">New user? Register</button>
 <p id="msg"></p>
 </div>
 
-<div id="app" class="hidden">
+<div id="appBox" class="hidden">
 <div class="card">
 <h2 id="welcome"></h2><p id="myInfo"></p>
 <button class="red" onclick="logout()">Logout</button>
@@ -45,13 +45,13 @@ button{background:#16a34a;color:#fff;border:0;font-weight:bold;cursor:pointer}
 
 <div id="publishBox" class="card hidden">
 <h2>Publish Waste Item</h2>
-<input id="title" placeholder="Item Title e.g. Plastic Bottles">
-<select id="cat"><option>Plastic</option><option>Metal</option><option>Paper</option><option>E-Waste</option><option>Glass</option><option>Other</option></select>
-<input id="qty" placeholder="Quantity e.g. 50 kg">
-<input id="price" placeholder="Price e.g. ₹500">
-<input id="loc" placeholder="Pickup Location">
-<textarea id="desc" placeholder="Description"></textarea>
-<button onclick="publish()">Publish Item</button>
+<input id="ititle" placeholder="Item Title e.g. Plastic Bottles">
+<select id="icat"><option>Plastic</option><option>Metal</option><option>Paper</option><option>E-Waste</option><option>Glass</option><option>Other</option></select>
+<input id="iqty" placeholder="Quantity e.g. 50 kg">
+<input id="iprice" placeholder="Price e.g. Rs.500">
+<input id="iloc" placeholder="Pickup Location">
+<textarea id="idesc" placeholder="Description"></textarea>
+<button onclick="publishItem()">Publish Item</button>
 </div>
 
 <div class="card"><h2>🔔 Notifications</h2><div id="notifs">No notifications</div></div>
@@ -61,86 +61,113 @@ button{background:#16a34a;color:#fff;border:0;font-weight:bold;cursor:pointer}
 
 <script>
 const DB="https://ecocycle-75440-default-rtdb.asia-southeast1.firebasedatabase.app";
-let role="seller",isReg=false,me=JSON.parse(sessionStorage.getItem("ecoMe")||"null");
-let DATA={users:{},listings:{},notifications:{}};
+let role="seller",isReg=false;
+let me=JSON.parse(sessionStorage.getItem("ecoMe")||"null");
+let listingsData={};
 
+const $=id=>document.getElementById(id);
 async function dbGet(p){let r=await fetch(DB+p+".json");return await r.json()}
 async function dbPut(p,d){await fetch(DB+p+".json",{method:"PUT",body:JSON.stringify(d)})}
 async function dbPatch(p,d){await fetch(DB+p+".json",{method:"PATCH",body:JSON.stringify(d)})}
-const id=()=>Date.now()+"_"+Math.random().toString(36).slice(2,7);
+const newId=()=>Date.now()+"_"+Math.random().toString(36).slice(2,7);
 const esc=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
-function setRole(r){role=r;tabSeller.className=r=="seller"?"on":"";tabBuyer.className=r=="buyer"?"on":""}
-function toggleAuth(){isReg=!isReg;regFields.classList.toggle("hidden",!isReg);
-authTitle.textContent=isReg?"Register":"Login";
-document.querySelector("#auth button:not(.gray):not(#tabSeller):not(#tabBuyer)").textContent=isReg?"Register":"Login";
-toggleBtn.textContent=isReg?"Already registered? Login":"New user? Register"}
-
+function setRole(r){role=r;$("tabSeller").className=r=="seller"?"on":"";$("tabBuyer").className=r=="buyer"?"on":""}
+function toggleAuth(){
+ isReg=!isReg;
+ $("regFields").classList.toggle("hidden",!isReg);
+ $("authTitle").textContent=isReg?"Register":"Login";
+ $("submitBtn").textContent=isReg?"Register":"Login";
+ $("toggleBtn").textContent=isReg?"Already registered? Login":"New user? Register";
+ $("msg").textContent="";
+}
 async function submitAuth(){
- msg.textContent="Please wait...";
- DATA.users=await dbGet("/users")||{};
- let e=email.value.trim().toLowerCase(),p=pass.value;
+ $("msg").textContent="Please wait...";
+ let users=await dbGet("/users")||{};
+ let email=$("uemail").value.trim().toLowerCase();
+ let pass=$("upass").value;
  if(isReg){
-  if(!name.value||!phone.value||!e||!p)return msg.textContent="Fill all fields";
-  if(Object.values(DATA.users).some(u=>u.email==e&&u.role==role))return msg.textContent="Already registered, please login";
-  me={id:id(),role,name:name.value,phone:phone.value.replace(/\D/g,""),address:address.value,email:e,pass:p};
+  if(!$("uname").value.trim()||!$("uphone").value.trim()||!email||!pass){
+   $("msg").textContent="Please fill all fields";return;
+  }
+  if(Object.values(users).some(u=>u.email==email&&u.role==role)){
+   $("msg").textContent="Already registered. Please login.";return;
+  }
+  me={id:newId(),role:role,name:$("uname").value.trim(),
+      phone:$("uphone").value.replace(/\D/g,""),
+      address:$("uaddress").value.trim(),email:email,pass:pass};
   await dbPut("/users/"+me.id,me);
  }else{
-  me=Object.values(DATA.users).find(u=>u.email==e&&u.pass==p&&u.role==role);
-  if(!me)return msg.textContent="Wrong email/password or wrong Seller/Buyer tab";
+  me=Object.values(users).find(u=>u.email==email&&u.pass==pass&&u.role==role);
+  if(!me){$("msg").textContent="Wrong email/password, or wrong Seller/Buyer tab";return;}
  }
- sessionStorage.setItem("ecoMe",JSON.stringify(me));showApp();
+ sessionStorage.setItem("ecoMe",JSON.stringify(me));
+ showApp();
 }
 function logout(){sessionStorage.removeItem("ecoMe");location.reload()}
 function showApp(){
- auth.classList.add("hidden");app.classList.remove("hidden");
- welcome.textContent="Welcome, "+me.name+" ("+me.role+")";
- myInfo.textContent=me.email+" | "+me.phone+" | "+(me.address||"");
- publishBox.classList.toggle("hidden",me.role!="seller");
- load();setInterval(load,3000);
+ $("authBox").classList.add("hidden");
+ $("appBox").classList.remove("hidden");
+ $("welcome").textContent="Welcome, "+me.name+" ("+me.role+")";
+ $("myInfo").textContent=me.email+" | "+me.phone+" | "+(me.address||"");
+ $("publishBox").classList.toggle("hidden",me.role!="seller");
+ loadData();setInterval(loadData,3000);
 }
-async function publish(){
- if(!title.value||!qty.value||!loc.value)return alert("Fill title, quantity, location");
- let item={id:id(),sellerId:me.id,sellerName:me.name,sellerPhone:me.phone,sellerEmail:me.email,
- title:title.value,cat:cat.value,qty:qty.value,price:price.value,loc:loc.value,desc:desc.value,
- status:"Available",time:Date.now()};
- await dbPut("/listings/"+item.id,item);
- // notify all buyers inside website
- let users=await dbGet("/users")||{};
- for(let u of Object.values(users)) if(u.role=="buyer"){
-   let n={id:id(),to:u.id,text:"New item: "+item.title+" by "+me.name+" at "+item.loc,time:Date.now()};
-   await dbPut("/notifications/"+n.id,n);
+async function publishItem(){
+ if(!$("ititle").value.trim()||!$("iqty").value.trim()||!$("iloc").value.trim()){
+  alert("Please fill Title, Quantity and Pickup Location");return;
  }
- alert("Published successfully! Buyers notified in website.");
- title.value=qty.value=price.value=loc.value=desc.value="";load();
+ let item={id:newId(),sellerId:me.id,sellerName:me.name,sellerPhone:me.phone,sellerEmail:me.email,
+  title:$("ititle").value.trim(),cat:$("icat").value,qty:$("iqty").value.trim(),
+  price:$("iprice").value.trim(),loc:$("iloc").value.trim(),desc:$("idesc").value.trim(),
+  status:"Available",time:Date.now()};
+ await dbPut("/listings/"+item.id,item);
+ let users=await dbGet("/users")||{};
+ for(let u of Object.values(users)){
+  if(u.role=="buyer"){
+   let n={id:newId(),to:u.id,time:Date.now(),
+    text:"New item published: "+item.title+" by "+me.name+" at "+item.loc};
+   await dbPut("/notifications/"+n.id,n);
+  }
+ }
+ alert("Published successfully! All buyers notified inside the website.");
+ $("ititle").value=$("iqty").value=$("iprice").value=$("iloc").value=$("idesc").value="";
+ loadData();
 }
 async function acceptItem(itemId){
- let place=prompt("Where should seller come? Enter your pickup/drop location:");
+ let place=prompt("Where should the seller come? Enter your location:");
  if(!place)return;
- let item=DATA.listings[itemId];
- await dbPatch("/listings/"+itemId,{status:"Accepted",buyerId:me.id,buyerName:me.name,buyerPhone:me.phone,buyerEmail:me.email,buyerLocation:place});
- let n={id:id(),to:item.sellerId,text:"✅ "+me.name+" accepted your item '"+item.title+"'. Come to: "+place+". Buyer phone: "+me.phone,time:Date.now()};
+ let item=listingsData[itemId];
+ await dbPatch("/listings/"+itemId,{status:"Accepted",buyerId:me.id,buyerName:me.name,
+  buyerPhone:me.phone,buyerEmail:me.email,buyerLocation:place});
+ let n={id:newId(),to:item.sellerId,time:Date.now(),
+  text:"✅ "+me.name+" accepted your item '"+item.title+"'. Please come to: "+place+". Buyer phone: "+me.phone};
  await dbPut("/notifications/"+n.id,n);
- alert("Accepted! Seller notified in website.");load();
+ alert("Order accepted! Seller notified inside the website.");
+ loadData();
 }
-async function load(){
+async function loadData(){
  if(!me)return;
- DATA.listings=await dbGet("/listings")||{};
- DATA.notifications=await dbGet("/notifications")||{};
- let myN=Object.values(DATA.notifications).filter(n=>n.to==me.id).sort((a,b)=>b.time-a.time);
- notifs.innerHTML=myN.length?myN.map(n=>`<div class="notif">${esc(n.text)}<br><small>${new Date(n.time).toLocaleString()}</small></div>`).join(""):"No notifications";
- let arr=Object.values(DATA.listings).sort((a,b)=>b.time-a.time);
- items.innerHTML=arr.length?arr.map(i=>`<div class="item">
- <span class="badge">${esc(i.cat)}</span> <span class="badge">${esc(i.status)}</span>
- <h3>${esc(i.title)}</h3>
- <p><b>Qty:</b> ${esc(i.qty)}<br><b>Price:</b> ${esc(i.price)}<br><b>Location:</b> ${esc(i.loc)}</p>
- <p>${esc(i.desc)}</p>
- <p><b>Seller:</b> ${esc(i.sellerName)}<br>${esc(i.sellerPhone)}<br>${esc(i.sellerEmail)}</p>
- ${i.status=="Accepted"?`<p><b>Accepted by:</b> ${esc(i.buyerName)}<br><b>Go to:</b> ${esc(i.buyerLocation)}<br>${esc(i.buyerPhone)}</p>`:""}
- ${me.role=="buyer"&&i.status=="Available"?`<button onclick="acceptItem('${i.id}')">Accept Order</button>`:""}
- <a target="_blank" href="https://wa.me/${i.sellerPhone}?text=${encodeURIComponent("I am interested in "+i.title)}"><button class="blue">WhatsApp Seller</button></a>
- <a href="mailto:${i.sellerEmail}?subject=${encodeURIComponent(i.title)}"><button class="gray">Email Seller</button></a>
- </div>`).join(""):"No items yet";
+ listingsData=await dbGet("/listings")||{};
+ let notifData=await dbGet("/notifications")||{};
+ let myN=Object.values(notifData).filter(n=>n.to==me.id).sort((a,b)=>b.time-a.time);
+ $("notifs").innerHTML=myN.length?
+  myN.map(n=>`<div class="notif">${esc(n.text)}<br><small>${new Date(n.time).toLocaleString()}</small></div>`).join("")
+  :"No notifications";
+ let arr=Object.values(listingsData).sort((a,b)=>b.time-a.time);
+ $("items").innerHTML=arr.length?arr.map(i=>`<div class="item">
+  <span class="badge">${esc(i.cat)}</span> <span class="badge">${esc(i.status)}</span>
+  <h3>${esc(i.title)}</h3>
+  <p><b>Quantity:</b> ${esc(i.qty)}<br><b>Price:</b> ${esc(i.price)}<br><b>Pickup Location:</b> ${esc(i.loc)}</p>
+  <p>${esc(i.desc)}</p>
+  <p><b>Seller:</b> ${esc(i.sellerName)}<br>${esc(i.sellerPhone)}<br>${esc(i.sellerEmail)}</p>
+  ${i.status=="Accepted"?`<p><b>Accepted by:</b> ${esc(i.buyerName)}<br><b>Go to:</b> ${esc(i.buyerLocation)}<br>${esc(i.buyerPhone)}</p>`:""}
+  ${me.role=="buyer"&&i.status=="Available"?`<button onclick="acceptItem('${i.id}')">Accept Order</button>`:""}
+  <a target="_blank" href="https://wa.me/${i.sellerPhone}?text=${encodeURIComponent("Hello, I am interested in your item: "+i.title)}"><button class="blue">WhatsApp Seller</button></a>
+  <a href="mailto:${i.sellerEmail}?subject=${encodeURIComponent("EcoCycle: "+i.title)}"><button class="gray">Email Seller</button></a>
+  </div>`).join(""):"No items yet";
 }
-setRole("seller");if(me)showApp();
-</script></body></html>
+setRole("seller");
+if(me)showApp();
+</script>
+</body></html>
