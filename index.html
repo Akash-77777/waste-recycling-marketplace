@@ -3,69 +3,100 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>EcoCycle - Waste Recycling Marketplace</title>
 <style>
-*{box-sizing:border-box;font-family:Arial,sans-serif}body{margin:0;background:#eef7f0}
-header{background:#16a34a;color:#fff;padding:20px;text-align:center}
-.wrap{max-width:1000px;margin:auto;padding:15px}
-.card{background:#fff;padding:20px;border-radius:14px;margin:15px 0;box-shadow:0 2px 10px #0002}
-input,select,textarea,button{width:100%;padding:12px;margin:7px 0;border-radius:8px;border:1px solid #ccc;font-size:16px}
-button{background:#16a34a;color:#fff;border:0;font-weight:bold;cursor:pointer}
-.blue{background:#2563eb}.red{background:#dc2626}.gray{background:#555}
-.tabs{display:flex;gap:10px}.tabs button{opacity:.45}.tabs button.on{opacity:1}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:15px}
-.item{border:1px solid #ddd;border-radius:12px;padding:15px}
-.badge{background:#dcfce7;padding:4px 9px;border-radius:20px;font-size:13px}
-.hidden{display:none}.notif{background:#fff7ed;border-left:5px solid orange;padding:12px;margin:8px 0;border-radius:8px}
+*{box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+body{margin:0;background:#f0f7f2;color:#1f2937}
+header{background:linear-gradient(135deg,#14532d,#16a34a,#22c55e);color:#fff;padding:35px 20px;text-align:center}
+header h1{margin:0;font-size:44px}header p{opacity:.9;font-size:18px}
+.stats{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.stat{background:#ffffff26;padding:12px 22px;border-radius:14px;backdrop-filter:blur(5px)}
+.stat b{font-size:22px;display:block}
+.wrap{max-width:1100px;margin:auto;padding:18px}
+.card{background:#fff;padding:24px;border-radius:18px;margin:18px 0;box-shadow:0 8px 25px #14532d1a}
+input,select,textarea,button{width:100%;padding:13px;margin:7px 0;border-radius:10px;border:1.5px solid #d1d5db;font-size:16px}
+input:focus,select:focus,textarea:focus{outline:2px solid #22c55e;border-color:transparent}
+button{background:linear-gradient(135deg,#16a34a,#22c55e);color:#fff;border:0;font-weight:700;cursor:pointer;transition:.2s}
+button:hover{transform:translateY(-1px);box-shadow:0 6px 15px #16a34a55}
+.blue{background:linear-gradient(135deg,#1d4ed8,#3b82f6)}
+.red{background:linear-gradient(135deg,#b91c1c,#ef4444)}
+.gray{background:linear-gradient(135deg,#374151,#6b7280)}
+.tabs{display:flex;gap:10px}.tabs button{opacity:.4;font-size:18px}.tabs button.on{opacity:1}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}
+.item{border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 6px 20px #0002;border:1px solid #e5e7eb}
+.banner{height:130px;display:flex;align-items:center;justify-content:center;font-size:64px;background:linear-gradient(135deg,#bbf7d0,#dcfce7)}
+.body{padding:16px}.body h3{margin:8px 0;font-size:21px}
+.badge{background:#dcfce7;color:#166534;padding:5px 11px;border-radius:20px;font-size:13px;font-weight:700}
+.badge.accepted{background:#fee2e2;color:#991b1b}
+.price{font-size:24px;font-weight:800;color:#16a34a}
+.hidden{display:none}
+.notif{background:#fff7ed;border-left:6px solid #f59e0b;padding:13px;margin:9px 0;border-radius:10px}
+.profile{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.profile button{width:auto;padding:12px 35px}
+.avatar{width:60px;height:60px;border-radius:50%;background:#16a34a;color:#fff;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:800}
+footer{text-align:center;padding:25px;color:#6b7280}
 </style></head><body>
-<header><h1>♻️ EcoCycle</h1><p>Waste Recycling Marketplace</p></header>
+<header>
+<h1>♻️ EcoCycle</h1>
+<p>Turn Your Waste Into Money | India's Waste Recycling Marketplace</p>
+<div class="stats">
+<div class="stat"><b id="statItems">0</b>Live Items</div>
+<div class="stat"><b>100%</b>Free to Use</div>
+<div class="stat"><b>24x7</b>Live Marketplace</div>
+</div>
+</header>
 <div class="wrap">
 
-<div id="authBox" class="card">
-<h2 id="authTitle">Login</h2>
+<div id="authBox" class="card" style="max-width:520px;margin:30px auto">
+<h2 id="authTitle" style="text-align:center">Welcome Back</h2>
+<p style="text-align:center;color:#6b7280">Login to buy or sell recyclable waste</p>
 <div class="tabs">
-<button id="tabSeller" onclick="setRole('seller')">Seller</button>
-<button id="tabBuyer" onclick="setRole('buyer')">Buyer</button>
+<button id="tabSeller" onclick="setRole('seller')">🧑‍🌾 Seller</button>
+<button id="tabBuyer" onclick="setRole('buyer')">🏭 Buyer</button>
 </div>
 <div id="regFields" class="hidden">
-<input id="uname" placeholder="Full Name">
-<input id="uphone" placeholder="WhatsApp Number with country code e.g. 919876543210">
-<input id="uaddress" placeholder="Address / Location">
+<input id="uname" placeholder="👤 Full Name">
+<input id="uphone" placeholder="📱 WhatsApp Number e.g. 919876543210">
+<input id="uaddress" placeholder="📍 Address / Location">
 </div>
-<input id="uemail" placeholder="Email">
-<input id="upass" type="password" placeholder="Password">
+<input id="uemail" placeholder="✉️ Email Address">
+<input id="upass" type="password" placeholder="🔒 Password">
 <button id="submitBtn" onclick="submitAuth()">Login</button>
-<button class="gray" id="toggleBtn" onclick="toggleAuth()">New user? Register</button>
-<p id="msg"></p>
+<button class="gray" id="toggleBtn" onclick="toggleAuth()">New user? Create Account</button>
+<p id="msg" style="color:#dc2626;text-align:center"></p>
 </div>
 
 <div id="appBox" class="hidden">
-<div class="card">
-<h2 id="welcome"></h2><p id="myInfo"></p>
+<div class="card profile">
+<div style="display:flex;gap:15px;align-items:center">
+<div class="avatar" id="avatar">E</div>
+<div><h2 id="welcome" style="margin:0"></h2><p id="myInfo" style="margin:4px 0;color:#6b7280"></p></div>
+</div>
 <button class="red" onclick="logout()">Logout</button>
 </div>
 
 <div id="publishBox" class="card hidden">
-<h2>Publish Waste Item</h2>
+<h2>📦 Publish Waste Item</h2>
 <input id="ititle" placeholder="Item Title e.g. Plastic Bottles">
 <select id="icat"><option>Plastic</option><option>Metal</option><option>Paper</option><option>E-Waste</option><option>Glass</option><option>Other</option></select>
 <input id="iqty" placeholder="Quantity e.g. 50 kg">
 <input id="iprice" placeholder="Price e.g. Rs.500">
 <input id="iloc" placeholder="Pickup Location">
 <textarea id="idesc" placeholder="Description"></textarea>
-<button onclick="publishItem()">Publish Item</button>
+<button onclick="publishItem()">🚀 Publish Item</button>
 </div>
 
 <div class="card"><h2>🔔 Notifications</h2><div id="notifs">No notifications</div></div>
-<div class="card"><h2>Live Marketplace</h2><div id="items" class="grid"></div></div>
+<div class="card"><h2>🛒 Live Marketplace</h2><div id="items" class="grid"></div></div>
 </div>
 </div>
+<footer>♻️ EcoCycle | Reduce • Reuse • Recycle</footer>
 
 <script>
 const DB="https://ecocycle-75440-default-rtdb.asia-southeast1.firebasedatabase.app";
 let role="seller",isReg=false;
 let me=JSON.parse(sessionStorage.getItem("ecoMe")||"null");
 let listingsData={};
-
 const $=id=>document.getElementById(id);
+const icons={Plastic:"🧴",Metal:"🔩",Paper:"📰","E-Waste":"💻",Glass:"🍾",Other:"♻️"};
 async function dbGet(p){let r=await fetch(DB+p+".json");return await r.json()}
 async function dbPut(p,d){await fetch(DB+p+".json",{method:"PUT",body:JSON.stringify(d)})}
 async function dbPatch(p,d){await fetch(DB+p+".json",{method:"PATCH",body:JSON.stringify(d)})}
@@ -74,63 +105,52 @@ const esc=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 
 function setRole(r){role=r;$("tabSeller").className=r=="seller"?"on":"";$("tabBuyer").className=r=="buyer"?"on":""}
 function toggleAuth(){
- isReg=!isReg;
- $("regFields").classList.toggle("hidden",!isReg);
- $("authTitle").textContent=isReg?"Register":"Login";
+ isReg=!isReg;$("regFields").classList.toggle("hidden",!isReg);
+ $("authTitle").textContent=isReg?"Create Account":"Welcome Back";
  $("submitBtn").textContent=isReg?"Register":"Login";
- $("toggleBtn").textContent=isReg?"Already registered? Login":"New user? Register";
+ $("toggleBtn").textContent=isReg?"Already registered? Login":"New user? Create Account";
  $("msg").textContent="";
 }
 async function submitAuth(){
  $("msg").textContent="Please wait...";
  let users=await dbGet("/users")||{};
- let email=$("uemail").value.trim().toLowerCase();
- let pass=$("upass").value;
+ let email=$("uemail").value.trim().toLowerCase(),pass=$("upass").value;
  if(isReg){
-  if(!$("uname").value.trim()||!$("uphone").value.trim()||!email||!pass){
-   $("msg").textContent="Please fill all fields";return;
-  }
-  if(Object.values(users).some(u=>u.email==email&&u.role==role)){
-   $("msg").textContent="Already registered. Please login.";return;
-  }
-  me={id:newId(),role:role,name:$("uname").value.trim(),
-      phone:$("uphone").value.replace(/\D/g,""),
+  if(!$("uname").value.trim()||!$("uphone").value.trim()||!email||!pass){$("msg").textContent="Please fill all fields";return;}
+  if(Object.values(users).some(u=>u.email==email&&u.role==role)){$("msg").textContent="Already registered. Please login.";return;}
+  me={id:newId(),role:role,name:$("uname").value.trim(),phone:$("uphone").value.replace(/\D/g,""),
       address:$("uaddress").value.trim(),email:email,pass:pass};
   await dbPut("/users/"+me.id,me);
  }else{
   me=Object.values(users).find(u=>u.email==email&&u.pass==pass&&u.role==role);
   if(!me){$("msg").textContent="Wrong email/password, or wrong Seller/Buyer tab";return;}
  }
- sessionStorage.setItem("ecoMe",JSON.stringify(me));
- showApp();
+ sessionStorage.setItem("ecoMe",JSON.stringify(me));showApp();
 }
 function logout(){sessionStorage.removeItem("ecoMe");location.reload()}
 function showApp(){
- $("authBox").classList.add("hidden");
- $("appBox").classList.remove("hidden");
- $("welcome").textContent="Welcome, "+me.name+" ("+me.role+")";
- $("myInfo").textContent=me.email+" | "+me.phone+" | "+(me.address||"");
+ $("authBox").classList.add("hidden");$("appBox").classList.remove("hidden");
+ $("welcome").textContent="Welcome, "+me.name;
+ $("myInfo").textContent=(me.role=="seller"?"🧑‍🌾 Seller":"🏭 Buyer")+" | "+me.email+" | "+me.phone+" | "+(me.address||"");
+ $("avatar").textContent=me.name.charAt(0).toUpperCase();
  $("publishBox").classList.toggle("hidden",me.role!="seller");
  loadData();setInterval(loadData,3000);
 }
 async function publishItem(){
  if(!$("ititle").value.trim()||!$("iqty").value.trim()||!$("iloc").value.trim()){
-  alert("Please fill Title, Quantity and Pickup Location");return;
- }
+  alert("Please fill Title, Quantity and Pickup Location");return;}
  let item={id:newId(),sellerId:me.id,sellerName:me.name,sellerPhone:me.phone,sellerEmail:me.email,
   title:$("ititle").value.trim(),cat:$("icat").value,qty:$("iqty").value.trim(),
   price:$("iprice").value.trim(),loc:$("iloc").value.trim(),desc:$("idesc").value.trim(),
   status:"Available",time:Date.now()};
  await dbPut("/listings/"+item.id,item);
  let users=await dbGet("/users")||{};
- for(let u of Object.values(users)){
-  if(u.role=="buyer"){
-   let n={id:newId(),to:u.id,time:Date.now(),
-    text:"New item published: "+item.title+" by "+me.name+" at "+item.loc};
-   await dbPut("/notifications/"+n.id,n);
-  }
+ for(let u of Object.values(users))if(u.role=="buyer"){
+  let n={id:newId(),to:u.id,time:Date.now(),
+   text:"New item published: "+item.title+" by "+me.name+" at "+item.loc};
+  await dbPut("/notifications/"+n.id,n);
  }
- alert("Published successfully! All buyers notified inside the website.");
+ alert("Published successfully! All buyers notified.");
  $("ititle").value=$("iqty").value=$("iprice").value=$("iloc").value=$("idesc").value="";
  loadData();
 }
@@ -143,12 +163,12 @@ async function acceptItem(itemId){
  let n={id:newId(),to:item.sellerId,time:Date.now(),
   text:"✅ "+me.name+" accepted your item '"+item.title+"'. Please come to: "+place+". Buyer phone: "+me.phone};
  await dbPut("/notifications/"+n.id,n);
- alert("Order accepted! Seller notified inside the website.");
- loadData();
+ alert("Order accepted! Seller notified.");loadData();
 }
 async function loadData(){
- if(!me)return;
  listingsData=await dbGet("/listings")||{};
+ $("statItems").textContent=Object.keys(listingsData).length;
+ if(!me)return;
  let notifData=await dbGet("/notifications")||{};
  let myN=Object.values(notifData).filter(n=>n.to==me.id).sort((a,b)=>b.time-a.time);
  $("notifs").innerHTML=myN.length?
@@ -156,18 +176,22 @@ async function loadData(){
   :"No notifications";
  let arr=Object.values(listingsData).sort((a,b)=>b.time-a.time);
  $("items").innerHTML=arr.length?arr.map(i=>`<div class="item">
-  <span class="badge">${esc(i.cat)}</span> <span class="badge">${esc(i.status)}</span>
+  <div class="banner">${icons[i.cat]||"♻️"}</div>
+  <div class="body">
+  <span class="badge">${esc(i.cat)}</span>
+  <span class="badge ${i.status=="Accepted"?"accepted":""}">${esc(i.status)}</span>
   <h3>${esc(i.title)}</h3>
-  <p><b>Quantity:</b> ${esc(i.qty)}<br><b>Price:</b> ${esc(i.price)}<br><b>Pickup Location:</b> ${esc(i.loc)}</p>
+  <div class="price">${esc(i.price)}</div>
+  <p>⚖️ <b>Quantity:</b> ${esc(i.qty)}<br>📍 <b>Location:</b> ${esc(i.loc)}</p>
   <p>${esc(i.desc)}</p>
-  <p><b>Seller:</b> ${esc(i.sellerName)}<br>${esc(i.sellerPhone)}<br>${esc(i.sellerEmail)}</p>
-  ${i.status=="Accepted"?`<p><b>Accepted by:</b> ${esc(i.buyerName)}<br><b>Go to:</b> ${esc(i.buyerLocation)}<br>${esc(i.buyerPhone)}</p>`:""}
-  ${me.role=="buyer"&&i.status=="Available"?`<button onclick="acceptItem('${i.id}')">Accept Order</button>`:""}
-  <a target="_blank" href="https://wa.me/${i.sellerPhone}?text=${encodeURIComponent("Hello, I am interested in your item: "+i.title)}"><button class="blue">WhatsApp Seller</button></a>
-  <a href="mailto:${i.sellerEmail}?subject=${encodeURIComponent("EcoCycle: "+i.title)}"><button class="gray">Email Seller</button></a>
-  </div>`).join(""):"No items yet";
+  <p>🧑‍🌾 <b>Seller:</b> ${esc(i.sellerName)}<br>📱 ${esc(i.sellerPhone)}<br>✉️ ${esc(i.sellerEmail)}</p>
+  ${i.status=="Accepted"?`<p>🏭 <b>Accepted by:</b> ${esc(i.buyerName)}<br>📍 <b>Go to:</b> ${esc(i.buyerLocation)}<br>📱 ${esc(i.buyerPhone)}</p>`:""}
+  ${me.role=="buyer"&&i.status=="Available"?`<button onclick="acceptItem('${i.id}')">✅ Accept Order</button>`:""}
+  <a target="_blank" href="https://wa.me/${i.sellerPhone}?text=${encodeURIComponent("Hello, I am interested in your item: "+i.title)}"><button class="blue">💬 WhatsApp Seller</button></a>
+  <a href="mailto:${i.sellerEmail}?subject=${encodeURIComponent("EcoCycle: "+i.title)}"><button class="gray">✉️ Email Seller</button></a>
+  </div></div>`).join(""):"No items yet";
 }
-setRole("seller");
+setRole("seller");loadData();
 if(me)showApp();
 </script>
 </body></html>
