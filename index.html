@@ -7,8 +7,8 @@
 body{margin:0;background:#050505;color:#f0fdf4}
 nav{position:sticky;top:0;z-index:9;background:#000;display:flex;justify-content:space-between;align-items:center;padding:16px 28px;box-shadow:0 4px 20px #000}
 nav .logo{font-size:30px;font-weight:900}nav span{color:#4ade80}
-.hero{background:linear-gradient(#000000e6,#052e16b3),url('https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?w=1600') center/cover;color:#fff;text-align:center;padding:75px 20px}
-.hero h1{font-size:56px;margin:0}.hero p{font-size:21px}
+.hero{background:radial-gradient(circle at 50% 0,#16a34a66,transparent 60%),linear-gradient(160deg,#02120a,#052e16);color:#fff;text-align:center;padding:75px 20px}
+.hero h1{font-size:56px;margin:0}.hero p{font-size:21px;color:#bbf7d0}
 .search{max-width:720px;margin:28px auto 0;display:flex;background:#fff;border-radius:50px;overflow:hidden;padding:5px}
 .search input{flex:1;border:0;padding:15px 22px;font-size:17px;outline:0;color:#111;background:#fff;margin:0}
 .search button{width:auto;border-radius:50px;padding:15px 38px;margin:0}
@@ -27,7 +27,9 @@ button{background:linear-gradient(135deg,#16a34a,#4ade80);color:#052e16;border:0
 .tabs{display:flex;gap:10px}.tabs button{opacity:.4;font-size:18px}.tabs button.on{opacity:1}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:24px}
 .item{background:#0d0d0d;border-radius:20px;overflow:hidden;border:1px solid #22c55e66;box-shadow:0 14px 35px #000}
-.item img{width:100%;height:225px;object-fit:cover;display:block}
+.banner{height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:radial-gradient(circle at 50% 30%,#22c55e55,transparent 65%),linear-gradient(150deg,#052e16,#02120a);border-bottom:2px solid #22c55e}
+.banner .big{font-size:84px;filter:drop-shadow(0 10px 18px #000)}
+.banner .catname{font-size:19px;font-weight:900;letter-spacing:4px;color:#4ade80;text-transform:uppercase}
 .body{padding:19px}.body h3{margin:10px 0;font-size:24px;color:#fff}
 .badge{background:#22c55e;color:#052e16;padding:5px 13px;border-radius:20px;font-size:13px;font-weight:900}
 .badge.accepted{background:#ef4444;color:#fff}
@@ -85,7 +87,6 @@ const DB="https://ecocycle-75440-default-rtdb.asia-southeast1.firebasedatabase.a
 let role="seller",isReg=false,filterCat="All",listingsData={};
 let me=JSON.parse(sessionStorage.getItem("ecoMe")||"null");
 const $=id=>document.getElementById(id);
-const photos={Plastic:"https://images.unsplash.com/photo-1611284446314-60a58ac0deb9?w=900",Metal:"https://images.unsplash.com/photo-1533630217389-3a5c05d4d8d8?w=900",Paper:"https://images.unsplash.com/photo-1604187351574-c75ca79f5807?w=900","E-Waste":"https://images.unsplash.com/photo-1550009158-9ebf69173e03?w=900",Glass:"https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=900",Other:"https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?w=900"};
 const icons={All:"♻️",Plastic:"🧴",Metal:"🔩",Paper:"📰","E-Waste":"💻",Glass:"🍾",Other:"📦"};
 $("cats").innerHTML=Object.keys(icons).map(c=>`<div class="cat ${c=='All'?'on':''}" onclick="setCat('${c}',this)"><div>${icons[c]}</div>${c}</div>`).join("");
 function setCat(c,el){filterCat=c;document.querySelectorAll(".cat").forEach(x=>x.classList.remove("on"));el.classList.add("on");loadData()}
@@ -136,8 +137,10 @@ $("notifs").innerHTML=myN.length?myN.map(n=>`<div class="notif">${esc(n.text)}<b
 let q=$("searchBox").value.toLowerCase();
 let arr=Object.values(listingsData).sort((a,b)=>b.time-a.time).filter(i=>filterCat=="All"||i.cat==filterCat).filter(i=>(i.title+i.cat+i.loc).toLowerCase().includes(q));
 $("count").textContent="("+arr.length+" items)";
-$("items").innerHTML=arr.length?arr.map(i=>`<div class="item"><img src="${photos[i.cat]||photos.Other}"><div class="body">
-<span class="badge">${icons[i.cat]||""} ${esc(i.cat)}</span> <span class="badge ${i.status=="Accepted"?"accepted":""}">${esc(i.status)}</span>
+$("items").innerHTML=arr.length?arr.map(i=>`<div class="item">
+<div class="banner"><div class="big">${icons[i.cat]||"♻️"}</div><div class="catname">${esc(i.cat)}</div></div>
+<div class="body">
+<span class="badge">${esc(i.status)}</span>
 <h3>${esc(i.title)}</h3><div class="price">${esc(i.price)}</div>
 <p>⚖️ <b>Quantity:</b> ${esc(i.qty)}<br>📍 <b>Location:</b> ${esc(i.loc)}</p><p>${esc(i.desc)}</p>
 <p>🧑‍🌾 <b>Seller:</b> ${esc(i.sellerName)}<br>📱 ${esc(i.sellerPhone)}<br>✉️ ${esc(i.sellerEmail)}</p>
