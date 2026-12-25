@@ -70,7 +70,7 @@ label{font-size:13px;font-weight:700;color:#33463a}
 <div class="leftPanel">
 <div class="brand"><div class="brandIcon">E</div><div><b>Eco<span>Cycle</span></b><small>Waste Recycling Marketplace</small></div></div>
 <div class="leftMain"><h1>Turn Waste<br>Into <span>Wealth.</span></h1>
-<p>India's smart marketplace connecting waste sellers and buyers with instant WhatsApp notifications, transparent market rates and easy pickup.</p></div>
+<p>India's smart marketplace connecting waste sellers and buyers with instant WhatsApp, SMS and Email notifications, transparent market rates and easy pickup.</p></div>
 <div class="features">
 <div class="feature"><b>Instant Alerts</b><span>WhatsApp, SMS and Email notifications</span></div>
 <div class="feature"><b>Best Market Rates</b><span>Plastic, Paper, Metal, E-Waste and Glass</span></div>
@@ -122,7 +122,7 @@ Buyer - Username: <b>buyer1</b> | Password: <b>1234</b><br>
 <div class="card"><h2 id="notiTitle">Notifications</h2><br><div id="notiList"></div></div>
 <div class="grid">
 <div class="card" id="sellCard"><h2>Sell Your Waste</h2>
-<p style="color:#666;font-size:13px;margin:6px 0 12px">Seller decides the pickup location. On publish, WhatsApp will open with the message ready for the buyer. Press Send in WhatsApp.</p>
+<p style="color:#666;font-size:13px;margin:6px 0 12px">Seller decides the pickup location. On publish, WhatsApp will open with the message ready. SMS and Email buttons will also appear below.</p>
 <label>Item Title</label><input id="title" placeholder="e.g. Plastic Bottles Bundle">
 <label>Category</label><select id="cat" onchange="calc()">
 <option>Plastic</option><option>Paper</option><option>Metal</option><option>E-Waste</option><option>Glass</option></select>
@@ -139,7 +139,9 @@ Buyer - Username: <b>buyer1</b> | Password: <b>1234</b><br>
 <input id="search" placeholder="Search by item, seller or city" oninput="render()">
 <div class="items" id="list"></div></div>
 </div>
-<div class="card"><h2>Orders and Pickup Requests</h2><br><div id="orderList"></div></div>
+<div class="card"><h2>Orders and Pickup Requests</h2>
+<p style="color:#666;font-size:13px;margin-top:6px">Use WhatsApp, SMS or Email buttons to contact each other.</p><br>
+<div id="orderList"></div></div>
 </div>
 <footer>EcoCycle 2026 | SBC Project | Waste Recycling Marketplace</footer>
 </div>
@@ -151,10 +153,10 @@ var users=[],items=[],orders=[],notis=[];
 var me=JSON.parse(sessionStorage.getItem("ecoTabUser")||"null");
 
 function loadData(){
-users=JSON.parse(localStorage.getItem("ecoU7")||"[]");
-items=JSON.parse(localStorage.getItem("ecoI7")||"[]");
-orders=JSON.parse(localStorage.getItem("ecoO7")||"[]");
-notis=JSON.parse(localStorage.getItem("ecoN7")||"[]");
+users=JSON.parse(localStorage.getItem("ecoU8")||"[]");
+items=JSON.parse(localStorage.getItem("ecoI8")||"[]");
+orders=JSON.parse(localStorage.getItem("ecoO8")||"[]");
+notis=JSON.parse(localStorage.getItem("ecoN8")||"[]");
 if(!users.length){users=[
 {name:"Rahul Patil",username:"seller1",password:"1234",role:"Seller",phone:"98XXX XXXXX",email:"seller@gmail.com",city:"Jamkhandi"},
 {name:"Priya Sharma",username:"seller2",password:"1234",role:"Seller",phone:"98XXX XXXXX",email:"priya@gmail.com",city:"Belagavi"},
@@ -164,17 +166,13 @@ if(!items.length){items=[
 {title:"Old Newspapers and Books",cat:"Paper",weight:40,seller:"Priya Sharma",su:"seller2",phone:"98XXX XXXXX",email:"priya@gmail.com",city:"Belagavi",pickup:"Belagavi, Market Road"}];save();}
 }
 function save(){
-localStorage.setItem("ecoU7",JSON.stringify(users));
-localStorage.setItem("ecoI7",JSON.stringify(items));
-localStorage.setItem("ecoO7",JSON.stringify(orders));
-localStorage.setItem("ecoN7",JSON.stringify(notis));}
+localStorage.setItem("ecoU8",JSON.stringify(users));
+localStorage.setItem("ecoI8",JSON.stringify(items));
+localStorage.setItem("ecoO8",JSON.stringify(orders));
+localStorage.setItem("ecoN8",JSON.stringify(notis));}
 function saveMe(){sessionStorage.setItem("ecoTabUser",JSON.stringify(me));}
 loadData();
-
-window.addEventListener("storage",function(){
-loadData();
-if(me)render();
-});
+window.addEventListener("storage",function(){loadData();if(me)render();});
 
 function money(n){return "Rs."+n.toLocaleString("en-IN");}
 function waLink(phone,msg){var r=(phone||"").replace(/\D/g,"");if(r.length==10)r="91"+r;return "https://wa.me/"+r+"?text="+encodeURIComponent(msg);}
@@ -219,15 +217,16 @@ var bp=document.getElementById("buyerPhone").value.trim(),be=document.getElement
 if(!t||!w){alert("Please enter the item title and weight.");return;}
 if(!pickup){alert("Seller, please enter the pickup city and location.");return;}
 if(!bp){alert("Please enter the buyer WhatsApp number.");return;}
+if(!be){alert("Please enter the buyer email address for Email notification.");return;}
 items.unshift({title:t,cat:c,weight:w,seller:me.name,su:me.username,phone:me.phone,email:me.email,city:me.city,pickup:pickup});
 notis.unshift({forRole:"Buyer",msg:"New listing published by seller: "+t,
 detail:w+" kg | "+money(w*rates[c])+" | Seller: "+me.name+" ("+me.phone+") | Pickup Location: "+pickup});
 save();render();
 var msg="EcoCycle - New Waste Listing\n\nItem: "+t+"\nCategory: "+c+"\nWeight: "+w+" kg\nAmount: "+money(w*rates[c])+"\nSeller: "+me.name+" ("+me.phone+")\nPickup Location (Seller Decided): "+pickup+"\n\nBuyer, please login and accept this listing.";
 document.getElementById("sendBtns").innerHTML=
-"<button class='wa' onclick='window.open(\""+waLink(bp,msg)+"\")'>WhatsApp to Buyer Again</button>"
+"<button class='wa' onclick='window.open(\""+waLink(bp,msg)+"\")'>WhatsApp to Buyer</button>"
 +"<button class='sms' onclick='location.href=\"sms:"+bp+"?body="+encodeURIComponent(msg)+"\"'>SMS to Buyer</button>"
-+(be?"<button class='mail' onclick='location.href=\"mailto:"+be+"?subject=EcoCycle New Listing&body="+encodeURIComponent(msg)+"\"'>Email to Buyer</button>":"");
++"<button class='mail' onclick='location.href=\"mailto:"+be+"?subject=EcoCycle New Listing&body="+encodeURIComponent(msg)+"\"'>Email to Buyer</button>";
 window.open(waLink(bp,msg),"_blank");}
 
 function buy(i){
@@ -235,9 +234,9 @@ loadData();
 var d=items[i];
 if(!confirm("Accept this item?\n\nItem: "+d.title+"\nAmount: "+money(d.weight*rates[d.cat])+"\nPickup Location (Seller Decided): "+d.pickup+"\n\nYou have to come to this location for pickup."))return;
 orders.unshift({item:d.title,weight:d.weight,amount:d.weight*rates[d.cat],
-seller:d.seller,su:d.su,sphone:d.phone,city:d.city,pickup:d.pickup,
+seller:d.seller,su:d.su,sphone:d.phone,semail:d.email,city:d.city,pickup:d.pickup,
 buyer:me.name,bu:me.username,bphone:me.phone,bemail:me.email,status:"Buyer Accepted"});
-notis.unshift({forRole:"Seller",toUser:d.su,msg:"Buyer accepted your listing: "+d.title,
+notis.unshift({forRole:"Seller",msg:"Buyer accepted your listing: "+d.title,
 detail:"Buyer: "+me.name+" ("+me.phone+") | Amount: "+money(d.weight*rates[d.cat])+" | Buyer will come to: "+d.pickup});
 save();render();
 var msg="EcoCycle - Buyer Accepted Your Listing\n\nItem: "+d.title+"\nWeight: "+d.weight+" kg\nAmount: "+money(d.weight*rates[d.cat])+"\nBuyer: "+me.name+" ("+me.phone+")\nBuyer will come to your pickup location: "+d.pickup+"\n\nSeller, please keep the material ready.";
@@ -257,7 +256,6 @@ document.getElementById("notiTitle").innerHTML=me.role+" Notifications";
 var nh="";
 for(var i=0;i<notis.length;i++){
 if(notis[i].forRole!=me.role)continue;
-if(notis[i].toUser&&notis[i].toUser!=me.username)continue;
 nh+="<div class='noti'><b>"+notis[i].msg+"</b><br>"+notis[i].detail+"</div>";}
 document.getElementById("notiList").innerHTML=nh||"No notifications yet.";
 var q=document.getElementById("search").value.toLowerCase(),lh="";
@@ -279,8 +277,13 @@ if(me.role=="Buyer"&&o.bu!=me.username)continue;
 oh+="<div class='order'><b>"+o.item+"</b> - "+o.status+"<br>"+o.weight+" kg | Amount: <b>"+money(o.amount)+"</b>"
 +"<br><b>Seller:</b> "+o.seller+" ("+o.sphone+")<br><b>Buyer:</b> "+o.buyer+" ("+o.bphone+")"
 +"<br><b>Pickup Location (Seller Decided): "+o.pickup+"</b><div class='btns'>";
-if(me.role=="Seller")oh+="<button class='wa' onclick='window.open(\""+waLink(o.bphone,"EcoCycle: Your order for "+o.item+" is ready. Please come to "+o.pickup+" for pickup.")+"\")'>WhatsApp to Buyer</button><button class='green' onclick='complete("+i+")'>Mark Completed</button>";
-if(me.role=="Buyer")oh+="<button class='wa' onclick='window.open(\""+waLink(o.sphone,"EcoCycle: I accepted "+o.item+". I will come to "+o.pickup+" for pickup.")+"\")'>WhatsApp to Seller</button>";
+if(me.role=="Seller")oh+="<button class='wa' onclick='window.open(\""+waLink(o.bphone,"EcoCycle: Your order for "+o.item+" is ready. Please come to "+o.pickup+" for pickup.")+"\")'>WhatsApp to Buyer</button>"
++"<button class='sms' onclick='location.href=\"sms:"+o.bphone+"?body="+encodeURIComponent("EcoCycle: Your order for "+o.item+" is ready. Pickup: "+o.pickup)+"\"'>SMS to Buyer</button>"
++"<button class='mail' onclick='location.href=\"mailto:"+o.bemail+"?subject=EcoCycle Order Ready&body="+encodeURIComponent("EcoCycle: Your order for "+o.item+" is ready. Pickup: "+o.pickup)+"\"'>Email to Buyer</button>"
++"<button class='green' onclick='complete("+i+")'>Mark Completed</button>";
+if(me.role=="Buyer")oh+="<button class='wa' onclick='window.open(\""+waLink(o.sphone,"EcoCycle: I accepted "+o.item+". I will come to "+o.pickup+" for pickup.")+"\")'>WhatsApp to Seller</button>"
++"<button class='sms' onclick='location.href=\"sms:"+o.sphone+"?body="+encodeURIComponent("EcoCycle: I accepted "+o.item+". I will come to "+o.pickup+" for pickup.")+"\"'>SMS to Seller</button>"
++"<button class='mail' onclick='location.href=\"mailto:"+o.semail+"?subject=EcoCycle Buyer Accepted&body="+encodeURIComponent("EcoCycle: I accepted "+o.item+". I will come to "+o.pickup+" for pickup.")+"\"'>Email to Seller</button>";
 oh+="</div></div>";}
 document.getElementById("orderList").innerHTML=oh||"No orders yet.";
 var kg=0,val=0;for(var i=0;i<items.length;i++){kg+=items[i].weight;val+=items[i].weight*rates[items[i].cat];}
