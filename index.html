@@ -7,11 +7,10 @@
 body{background:#eef6ee;color:#17251a}
 nav{background:#0d2b16;color:#fff;padding:14px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;position:sticky;top:0;z-index:10}
 .logo{font-size:22px;font-weight:800}.logo span{color:#7ee787}
-button{cursor:pointer;border:0;border-radius:10px;padding:11px 14px;font-weight:700;transition:.2s}
-button:hover{opacity:.92;transform:translateY(-1px)}
+button{cursor:pointer;border:0;border-radius:10px;padding:11px 14px;font-weight:700}
 .green{background:linear-gradient(135deg,#1e7a3c,#35b558);color:#fff}
 .orange{background:#ff8a00;color:#fff;width:100%}
-.red{background:#ff3b30;color:#fff}.light{background:#eef6ee;color:#14532d}
+.red{background:#ff3b30;color:#fff}
 .wa{background:#25D366;color:#fff}.sms{background:#1976d2;color:#fff}.mail{background:#6a1b9a;color:#fff}
 .hero{background:linear-gradient(135deg,#0d2b16,#1e7a3c,#35b558);color:#fff;padding:40px 5%;text-align:center}
 .hero h1{font-size:36px}.hero p{opacity:.92;margin-top:8px}
@@ -20,27 +19,24 @@ button:hover{opacity:.92;transform:translateY(-1px)}
 .stat{background:#fff;border-radius:14px;padding:16px;text-align:center;box-shadow:0 5px 16px rgba(0,0,0,.07)}
 .stat b{font-size:23px;color:#1e7a3c;display:block}.stat span{font-size:11px;color:#68756b;text-transform:uppercase}
 .card{background:#fff;border-radius:16px;padding:20px;margin-top:16px;box-shadow:0 5px 18px rgba(0,0,0,.08)}
-input,select{width:100%;padding:13px;margin:6px 0 12px;border:1.5px solid #d5e0d6;border-radius:11px;font-size:15px;outline:none;background:#fff}
+input,select{width:100%;padding:13px;margin:6px 0 12px;border:1.5px solid #d5e0d6;border-radius:11px;font-size:15px;outline:none}
 input:focus,select:focus{border-color:#1e7a3c;box-shadow:0 0 0 3px rgba(30,122,60,.14)}
 label{font-size:13px;font-weight:700;color:#33463a}
 .grid{display:grid;grid-template-columns:370px 1fr;gap:16px;align-items:start}
 .items{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
 .item{border:1px solid #e0eae1;border-radius:14px;padding:16px;background:#fff}
-.thumb{background:#e8f7ea;height:78px;display:flex;align-items:center;justify-content:center;font-weight:800;color:#1e7a3c;border-radius:10px;margin-bottom:10px;letter-spacing:1px}
+.thumb{background:#e8f7ea;height:78px;display:flex;align-items:center;justify-content:center;font-weight:800;color:#1e7a3c;border-radius:10px;margin-bottom:10px}
 .box{background:#f3f7f3;padding:11px;border-radius:10px;font-size:13px;line-height:1.7;margin:10px 0}
+.pickupBox{background:#fff3e0;border:1px solid #ffcc80;padding:11px;border-radius:10px;font-size:13px;line-height:1.6;margin:10px 0;color:#7a4a00}
 .price{font-size:22px;font-weight:800;color:#1e7a3c;margin:8px 0}
-.noti,.order{border-left:5px solid #1e7a3c;background:#fbfffb;padding:13px;margin-bottom:10px;border-radius:10px;line-height:1.65}
-.order{border-left-color:#ff8a00}
+.noti,.order{border-left:5px solid #1e7a3c;background:#eaffef;padding:13px;margin-bottom:10px;border-radius:10px;line-height:1.65}
+.order{border-left-color:#ff8a00;background:#fffaf2}
 .btns{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
 .badge{background:#dcf5e0;color:#14532d;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:800}
-.hidden{display:none}
-footer{text-align:center;padding:22px;color:#68756b;font-size:13px}
-
-/* PROFESSIONAL LOGIN */
+.hidden{display:none}footer{text-align:center;padding:22px;color:#68756b;font-size:13px}
 .login{min-height:100vh;display:grid;grid-template-columns:1.1fr 1fr;background:#fff}
 .leftPanel{background:linear-gradient(150deg,#071f0e,#0d2b16 45%,#1e7a3c);color:#fff;padding:48px 7%;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
 .leftPanel:before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:rgba(126,231,135,.14);right:-150px;top:-150px}
-.leftPanel:after{content:"";position:absolute;width:300px;height:300px;border-radius:50%;background:rgba(255,255,255,.07);left:-110px;bottom:-110px}
 .brand{position:relative;z-index:2;display:flex;align-items:center;gap:12px}
 .brandIcon{width:50px;height:50px;border-radius:14px;background:#7ee787;color:#0d2b16;display:flex;align-items:center;justify-content:center;font-size:25px;font-weight:900}
 .brand b{font-size:25px}.brand span{color:#7ee787}.brand small{display:block;font-weight:400;opacity:.8;font-size:12px;letter-spacing:2px;text-transform:uppercase}
@@ -48,10 +44,9 @@ footer{text-align:center;padding:22px;color:#68756b;font-size:13px}
 .leftMain h1{font-size:48px;line-height:1.12}.leftMain h1 span{color:#7ee787}
 .leftMain p{margin-top:16px;line-height:1.7;opacity:.9;max-width:520px}
 .features{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.feature{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:15px;backdrop-filter:blur(4px)}
-.feature b{display:block;margin-bottom:4px}.feature span{font-size:12px;opacity:.85;line-height:1.5}
-.rateLine{position:relative;z-index:2;margin-top:18px;font-size:13px;opacity:.9}
-.rightPanel{display:flex;align-items:center;justify-content:center;padding:34px 6%;background:linear-gradient(180deg,#ffffff,#f3f8f3)}
+.feature{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:15px}
+.feature b{display:block;margin-bottom:4px}.feature span{font-size:12px;opacity:.85}
+.rightPanel{display:flex;align-items:center;justify-content:center;padding:34px 6%;background:linear-gradient(180deg,#fff,#f3f8f3)}
 .loginCard{width:100%;max-width:460px}
 .loginCard h2{font-size:30px;color:#0d2b16}
 .loginCard .sub{color:#68756b;margin:8px 0 22px;line-height:1.6;font-size:14px}
@@ -59,84 +54,57 @@ footer{text-align:center;padding:22px;color:#68756b;font-size:13px}
 .tabs button{background:transparent;color:#45604d;padding:12px}
 .tabs button.active{background:#fff;color:#0d2b16;box-shadow:0 3px 10px rgba(0,0,0,.1)}
 .roleGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0 18px}
-.roleCard{border:2px solid #dfe9e0;background:#fff;border-radius:15px;padding:17px;text-align:left;color:#17251a}
+.roleCard{border:2px solid #dfe9e0;background:#fff;border-radius:15px;padding:17px;text-align:left}
 .roleCard b{font-size:17px;display:block;margin:7px 0 4px}
-.roleCard span{font-size:12px;color:#68756b;line-height:1.5;font-weight:400}
-.roleCard .ricon{width:40px;height:40px;border-radius:11px;background:#e8f7ea;display:flex;align-items:center;justify-content:center;font-size:20px}
-.roleCard.active{border-color:#1e7a3c;background:#f0faf1;box-shadow:0 8px 20px rgba(30,122,60,.14)}
+.roleCard span{font-size:12px;color:#68756b;font-weight:400}
+.roleCard .ricon{width:40px;height:40px;border-radius:11px;background:#e8f7ea;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800}
+.roleCard.active{border-color:#1e7a3c;background:#f0faf1}
 .roleCard.active .ricon{background:#1e7a3c;color:#fff}
 .passWrap{position:relative}.passWrap button{position:absolute;right:7px;top:12px;background:#eef6ee;color:#14532d;padding:7px 11px;font-size:12px}
-.loginBtn{width:100%;padding:15px;font-size:16px;border-radius:12px;box-shadow:0 10px 22px rgba(30,122,60,.28);margin-top:4px}
+.loginBtn{width:100%;padding:15px;font-size:16px;border-radius:12px;margin-top:4px}
 .demo{background:#fff8e1;border:1px solid #ffe49a;padding:14px;border-radius:13px;font-size:13px;line-height:1.9;margin-top:18px}
-.demo b{color:#7a5200}
-.secure{text-align:center;color:#8a978d;font-size:12px;margin-top:16px}
-@media(max-width:900px){
-.login{grid-template-columns:1fr}
-.leftPanel{padding:28px 6%}.leftMain{margin:26px 0}.leftMain h1{font-size:34px}
-.features{display:none}.rateLine{display:none}
-.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.hero h1{font-size:29px}}
+@media(max-width:900px){.login{grid-template-columns:1fr}.leftPanel{padding:28px 6%}.leftMain{margin:26px 0}.leftMain h1{font-size:34px}.features{display:none}.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}}
 </style></head><body>
 
 <div id="loginPage" class="login">
 <div class="leftPanel">
-<div class="brand"><div class="brandIcon">E</div>
-<div><b>Eco<span>Cycle</span></b><small>Waste Recycling Marketplace</small></div></div>
-
-<div class="leftMain">
-<h1>Turn Waste<br>Into <span>Wealth.</span></h1>
-<p>India's smart marketplace connecting waste sellers and buyers with instant notifications, transparent market rates and easy pickup.</p>
-</div>
-
-<div>
+<div class="brand"><div class="brandIcon">E</div><div><b>Eco<span>Cycle</span></b><small>Waste Recycling Marketplace</small></div></div>
+<div class="leftMain"><h1>Turn Waste<br>Into <span>Wealth.</span></h1>
+<p>India's smart marketplace connecting waste sellers and buyers with instant WhatsApp notifications, transparent market rates and easy pickup.</p></div>
 <div class="features">
 <div class="feature"><b>Instant Alerts</b><span>WhatsApp, SMS and Email notifications</span></div>
 <div class="feature"><b>Best Market Rates</b><span>Plastic, Paper, Metal, E-Waste and Glass</span></div>
-<div class="feature"><b>Easy Pickup</b><span>Seller shares city and pickup location</span></div>
+<div class="feature"><b>Easy Pickup</b><span>Seller decides pickup city and location</span></div>
 <div class="feature"><b>Separate Accounts</b><span>Dedicated Seller and Buyer dashboards</span></div>
-</div>
-<p class="rateLine">Plastic Rs.15/kg &nbsp;|&nbsp; Paper Rs.12/kg &nbsp;|&nbsp; Metal Rs.35/kg &nbsp;|&nbsp; E-Waste Rs.50/kg</p>
-</div>
-</div>
+</div></div>
 
 <div class="rightPanel"><div class="loginCard">
 <h2 id="authTitle">Welcome Back</h2>
 <p class="sub" id="authSub">Login to your EcoCycle account to continue.</p>
-
 <div class="tabs">
 <button id="loginTab" class="active" onclick="setMode('login')">Login</button>
 <button id="regTab" onclick="setMode('register')">Register</button>
 </div>
-
 <label>I am a</label>
 <div class="roleGrid">
-<button id="sellerBtn" class="roleCard active" onclick="setRole('Seller')">
-<span class="ricon">S</span><b>Seller</b><span>I want to sell my waste material</span></button>
-<button id="buyerBtn" class="roleCard" onclick="setRole('Buyer')">
-<span class="ricon">B</span><b>Buyer</b><span>I want to buy and collect waste</span></button>
+<button id="sellerBtn" class="roleCard active" onclick="setRole('Seller')"><span class="ricon">S</span><b>Seller</b><span>I want to sell my waste material</span></button>
+<button id="buyerBtn" class="roleCard" onclick="setRole('Buyer')"><span class="ricon">B</span><b>Buyer</b><span>I want to buy and collect waste</span></button>
 </div>
-
 <div id="regFields" class="hidden">
 <label>Full Name</label><input id="regName" placeholder="Enter your full name">
 <label>Mobile / WhatsApp Number</label><input id="regPhone" placeholder="Enter 10-digit number">
 <label>Email Address</label><input id="regEmail" placeholder="name@gmail.com">
 <label>City</label><input id="regCity" placeholder="Enter your city">
 </div>
-
-<label>Username</label><input id="username" value="seller1" placeholder="Enter your username">
+<label>Username</label><input id="username" value="seller1">
 <label>Password</label>
-<div class="passWrap">
-<input id="password" type="password" value="1234" placeholder="Enter your password">
-<button type="button" onclick="togglePass()" id="showBtn">Show</button>
-</div>
-
+<div class="passWrap"><input id="password" type="password" value="1234">
+<button type="button" onclick="togglePass()" id="showBtn">Show</button></div>
 <button class="green loginBtn" id="authBtn" onclick="doAuth()">Login as Seller</button>
-
 <div class="demo"><b>Demo Accounts for Presentation</b><br>
-Seller &nbsp;-&nbsp; Username: <b>seller1</b> &nbsp;|&nbsp; Password: <b>1234</b><br>
-Buyer &nbsp;&nbsp;-&nbsp; Username: <b>buyer1</b> &nbsp;|&nbsp; Password: <b>1234</b></div>
-<p class="secure">EcoCycle 2026 | SBC Project | Secure Seller and Buyer Login</p>
-</div></div>
-</div>
+Seller - Username: <b>seller1</b> | Password: <b>1234</b><br>
+Buyer - Username: <b>buyer1</b> | Password: <b>1234</b></div>
+</div></div></div>
 
 <div id="app" class="hidden">
 <nav><div class="logo">Eco<span>Cycle</span></div>
@@ -153,68 +121,60 @@ Buyer &nbsp;&nbsp;-&nbsp; Username: <b>buyer1</b> &nbsp;|&nbsp; Password: <b>123
 <div class="card"><h2 id="notiTitle">Notifications</h2><br><div id="notiList"></div></div>
 <div class="grid">
 <div class="card" id="sellCard"><h2>Sell Your Waste</h2>
-<p style="color:#666;font-size:13px;margin:6px 0 12px">Publish an item and notify the buyer on WhatsApp, SMS or Email.</p>
+<p style="color:#666;font-size:13px;margin:6px 0 12px">Seller decides the pickup location. On publish, WhatsApp will open automatically with the message ready for the buyer.</p>
 <label>Item Title</label><input id="title" placeholder="e.g. Plastic Bottles Bundle">
 <label>Category</label><select id="cat" onchange="calc()">
 <option>Plastic</option><option>Paper</option><option>Metal</option><option>E-Waste</option><option>Glass</option></select>
-<label>Weight (kg)</label><input id="weight" type="number" placeholder="e.g. 10" oninput="calc()">
-<label>Pickup City / Location</label><input id="pickupCity" placeholder="e.g. Jamkhandi, Near Bus Stand">
+<label>Weight (kg)</label><input id="weight" type="number" oninput="calc()">
+<label>Pickup City / Location (Seller Decides)</label><input id="pickupCity" placeholder="e.g. Bidar, Near Bus Stand">
 <label>Buyer WhatsApp Number</label><input id="buyerPhone" placeholder="Enter buyer 10-digit number">
 <label>Buyer Email Address</label><input id="buyerEmail" placeholder="buyer@gmail.com">
 <div class="box" id="calcBox">Enter weight to see your earnings</div>
-<button class="green" style="width:100%" onclick="publish()">Publish Listing</button>
+<button class="green" style="width:100%;padding:14px" onclick="publish()">Publish and Send to Buyer on WhatsApp</button>
 <div class="btns" id="sendBtns"></div></div>
 
 <div class="card"><h2>Live Marketplace</h2>
-<p style="color:#666;font-size:13px;margin:6px 0 12px">All listings with complete seller details.</p>
+<p style="color:#666;font-size:13px;margin:6px 0 12px">Buyer only accepts. Pickup location is decided by the seller.</p>
 <input id="search" placeholder="Search by item, seller or city" oninput="render()">
 <div class="items" id="list"></div></div>
 </div>
-<div class="card"><h2>Orders and Pickup Requests</h2>
-<p style="color:#666;font-size:13px;margin-top:6px">When the buyer accepts, the seller receives a message. The seller then shares the pickup city and location with the buyer.</p><br>
-<div id="orderList"></div></div>
+<div class="card"><h2>Orders and Pickup Requests</h2><br><div id="orderList"></div></div>
 </div>
 <footer>EcoCycle 2026 | SBC Project | Waste Recycling Marketplace</footer>
 </div>
 
 <script>
 var rates={Plastic:15,Paper:12,Metal:35,"E-Waste":50,Glass:8};
-var mode="login",role="Seller",last=null;
-var users=JSON.parse(localStorage.getItem("ecoU4")||"[]");
-var items=JSON.parse(localStorage.getItem("ecoI4")||"[]");
-var orders=JSON.parse(localStorage.getItem("ecoO4")||"[]");
-var notis=JSON.parse(localStorage.getItem("ecoN4")||"[]");
-var me=JSON.parse(localStorage.getItem("ecoMe4")||"null");
+var mode="login",role="Seller";
+var users=JSON.parse(localStorage.getItem("ecoU6")||"[]");
+var items=JSON.parse(localStorage.getItem("ecoI6")||"[]");
+var orders=JSON.parse(localStorage.getItem("ecoO6")||"[]");
+var notis=JSON.parse(localStorage.getItem("ecoN6")||"[]");
+var me=JSON.parse(localStorage.getItem("ecoMe6")||"null");
 if(!users.length){users=[
 {name:"Rahul Patil",username:"seller1",password:"1234",role:"Seller",phone:"98XXX XXXXX",email:"seller@gmail.com",city:"Jamkhandi"},
 {name:"Priya Sharma",username:"seller2",password:"1234",role:"Seller",phone:"98XXX XXXXX",email:"priya@gmail.com",city:"Belagavi"},
-{name:"Suresh Kumar",username:"seller3",password:"1234",role:"Seller",phone:"98XXX XXXXX",email:"suresh@gmail.com",city:"Hubballi"},
 {name:"Amit Buyer",username:"buyer1",password:"1234",role:"Buyer",phone:"98XXX XXXXX",email:"buyer@gmail.com",city:"Bidar"}];save();}
 if(!items.length){items=[
 {title:"Plastic Bottles Bundle",cat:"Plastic",weight:25,seller:"Rahul Patil",su:"seller1",phone:"98XXX XXXXX",email:"seller@gmail.com",city:"Jamkhandi",pickup:"Jamkhandi, Near Bus Stand"},
-{title:"Old Newspapers and Books",cat:"Paper",weight:40,seller:"Priya Sharma",su:"seller2",phone:"98XXX XXXXX",email:"priya@gmail.com",city:"Belagavi",pickup:"Belagavi, Market Road"},
-{title:"Iron Scrap Material",cat:"Metal",weight:80,seller:"Suresh Kumar",su:"seller3",phone:"98XXX XXXXX",email:"suresh@gmail.com",city:"Hubballi",pickup:"Hubballi, Industrial Area"},
-{title:"Old Mobile and Laptop Parts",cat:"E-Waste",weight:6,seller:"Rahul Patil",su:"seller1",phone:"98XXX XXXXX",email:"seller@gmail.com",city:"Jamkhandi",pickup:"Jamkhandi, Near Bus Stand"}];save();}
-function save(){localStorage.setItem("ecoU4",JSON.stringify(users));localStorage.setItem("ecoI4",JSON.stringify(items));localStorage.setItem("ecoO4",JSON.stringify(orders));localStorage.setItem("ecoN4",JSON.stringify(notis));localStorage.setItem("ecoMe4",JSON.stringify(me));}
+{title:"Old Newspapers and Books",cat:"Paper",weight:40,seller:"Priya Sharma",su:"seller2",phone:"98XXX XXXXX",email:"priya@gmail.com",city:"Belagavi",pickup:"Belagavi, Market Road"}];save();}
+function save(){localStorage.setItem("ecoU6",JSON.stringify(users));localStorage.setItem("ecoI6",JSON.stringify(items));localStorage.setItem("ecoO6",JSON.stringify(orders));localStorage.setItem("ecoN6",JSON.stringify(notis));localStorage.setItem("ecoMe6",JSON.stringify(me));}
 function money(n){return "Rs."+n.toLocaleString("en-IN");}
-function waLink(phone,msg){var r=phone.replace(/\D/g,"");if(r.length==10)r="91"+r;return "https://wa.me/"+r+"?text="+encodeURIComponent(msg);}
-function togglePass(){var p=document.getElementById("password");var b=document.getElementById("showBtn");
+function waLink(phone,msg){var r=(phone||"").replace(/\D/g,"");if(r.length==10)r="91"+r;return "https://wa.me/"+r+"?text="+encodeURIComponent(msg);}
+function togglePass(){var p=document.getElementById("password"),b=document.getElementById("showBtn");
 if(p.type=="password"){p.type="text";b.innerHTML="Hide";}else{p.type="password";b.innerHTML="Show";}}
 function setMode(m){mode=m;
 document.getElementById("loginTab").className=m=="login"?"active":"";
 document.getElementById("regTab").className=m=="register"?"active":"";
 document.getElementById("regFields").className=m=="register"?"":"hidden";
-document.getElementById("authTitle").innerHTML=m=="login"?"Welcome Back":"Create Account";
-document.getElementById("authSub").innerHTML=m=="login"?"Login to your EcoCycle account to continue.":"Register once and login anytime from the same browser.";
-btn();}
+document.getElementById("authTitle").innerHTML=m=="login"?"Welcome Back":"Create Account";btn();}
 function setRole(r){role=r;
 document.getElementById("sellerBtn").className="roleCard"+(r=="Seller"?" active":"");
 document.getElementById("buyerBtn").className="roleCard"+(r=="Buyer"?" active":"");
 btn();document.getElementById("username").value=r=="Seller"?"seller1":"buyer1";}
 function btn(){document.getElementById("authBtn").innerHTML=(mode=="login"?"Login as ":"Register as ")+role;}
 function doAuth(){
-var u=document.getElementById("username").value.trim().toLowerCase();
-var p=document.getElementById("password").value.trim();
+var u=document.getElementById("username").value.trim().toLowerCase(),p=document.getElementById("password").value.trim();
 if(mode=="register"){
 var name=document.getElementById("regName").value.trim(),phone=document.getElementById("regPhone").value.trim(),
 email=document.getElementById("regEmail").value.trim(),city=document.getElementById("regCity").value.trim();
@@ -230,58 +190,73 @@ function openApp(){document.getElementById("loginPage").className="hidden";docum
 function logout(){me=null;save();location.reload();}
 function calc(){var c=document.getElementById("cat").value,w=+document.getElementById("weight").value||0;
 document.getElementById("calcBox").innerHTML=w?w+" kg x "+money(rates[c])+"/kg = "+money(w*rates[c])+" earnings":"Enter weight to see your earnings";}
+
 function publish(){
 var t=document.getElementById("title").value.trim(),c=document.getElementById("cat").value,w=+document.getElementById("weight").value;
-var pickup=document.getElementById("pickupCity").value.trim()||me.city;
+var pickup=document.getElementById("pickupCity").value.trim();
 var bp=document.getElementById("buyerPhone").value.trim(),be=document.getElementById("buyerEmail").value.trim();
 if(!t||!w){alert("Please enter the item title and weight.");return;}
-last={title:t,cat:c,weight:w,seller:me.name,su:me.username,phone:me.phone,email:me.email,city:me.city,pickup:pickup};
-items.unshift(last);
-notis.unshift({forRole:"Buyer",msg:"New listing published by seller: "+t,detail:w+" kg | "+money(w*rates[c])+" | Seller: "+me.name+" ("+me.phone+") | Pickup City: "+pickup});
+if(!pickup){alert("Seller, please enter the pickup city and location.");return;}
+if(!bp){alert("Please enter the buyer WhatsApp number.");return;}
+items.unshift({title:t,cat:c,weight:w,seller:me.name,su:me.username,phone:me.phone,email:me.email,city:me.city,pickup:pickup});
+notis.unshift({forRole:"Buyer",msg:"New listing published by seller: "+t,
+detail:w+" kg | "+money(w*rates[c])+" | Seller: "+me.name+" ("+me.phone+") | Pickup Location: "+pickup});
 save();render();
-var msg="EcoCycle - New Waste Listing\n\nItem: "+t+"\nCategory: "+c+"\nWeight: "+w+" kg\nAmount: "+money(w*rates[c])+"\nSeller: "+me.name+" ("+me.phone+")\nPickup City: "+pickup+"\n\nPlease login as Buyer and accept this listing.";
-var h="";
-if(bp)h+="<button class='wa' onclick='window.open(\""+waLink(bp,msg)+"\")'>WhatsApp to Buyer</button><button class='sms' onclick='location.href=\"sms:"+bp+"?body="+encodeURIComponent(msg)+"\"'>SMS to Buyer</button>";
-if(be)h+="<button class='mail' onclick='location.href=\"mailto:"+be+"?subject=EcoCycle New Listing&body="+encodeURIComponent(msg)+"\"'>Email to Buyer</button>";
-document.getElementById("sendBtns").innerHTML=h||"<p style='font-size:13px;color:#c62828'>Enter the buyer number above to send a WhatsApp message.</p>";
-alert("Listing published successfully. Now notify the buyer using the buttons below.");}
-function buy(i){var d=items[i];
-var addr=prompt("Buyer, please enter your city and address. From where will you come for pickup?");if(!addr)return;
-orders.unshift({item:d.title,weight:d.weight,amount:d.weight*rates[d.cat],seller:d.seller,su:d.su,sphone:d.phone,semail:d.email,city:d.city,pickup:d.pickup,buyer:me.name,bu:me.username,bphone:me.phone,bemail:me.email,addr:addr,status:"Buyer Accepted"});
-notis.unshift({forRole:"Seller",msg:"Buyer accepted your listing: "+d.title,detail:"Buyer: "+me.name+" ("+me.phone+") | Buyer City: "+addr+" | Amount: "+money(d.weight*rates[d.cat])});
+var msg="EcoCycle - New Waste Listing\n\nItem: "+t+"\nCategory: "+c+"\nWeight: "+w+" kg\nAmount: "+money(w*rates[c])+"\nSeller: "+me.name+" ("+me.phone+")\nPickup Location (Seller Decided): "+pickup+"\n\nBuyer, please login and accept this listing.";
+document.getElementById("sendBtns").innerHTML=
+"<button class='wa' onclick='window.open(\""+waLink(bp,msg)+"\")'>WhatsApp to Buyer Again</button>"
++"<button class='sms' onclick='location.href=\"sms:"+bp+"?body="+encodeURIComponent(msg)+"\"'>SMS to Buyer</button>"
++(be?"<button class='mail' onclick='location.href=\"mailto:"+be+"?subject=EcoCycle New Listing&body="+encodeURIComponent(msg)+"\"'>Email to Buyer</button>":"");
+window.open(waLink(bp,msg),"_blank");}
+
+function buy(i){
+var d=items[i];
+if(!confirm("Accept this item?\n\nItem: "+d.title+"\nAmount: "+money(d.weight*rates[d.cat])+"\nPickup Location (Seller Decided): "+d.pickup+"\n\nYou have to come to this location for pickup."))return;
+orders.unshift({item:d.title,weight:d.weight,amount:d.weight*rates[d.cat],
+seller:d.seller,su:d.su,sphone:d.phone,city:d.city,pickup:d.pickup,
+buyer:me.name,bu:me.username,bphone:me.phone,bemail:me.email,status:"Buyer Accepted"});
+notis.unshift({forRole:"Seller",toUser:d.su,msg:"Buyer accepted your listing: "+d.title,
+detail:"Buyer: "+me.name+" ("+me.phone+") | Amount: "+money(d.weight*rates[d.cat])+" | Buyer will come to: "+d.pickup});
 save();render();
-var msg="EcoCycle - Buyer Accepted Your Listing\n\nItem: "+d.title+"\nBuyer: "+me.name+" ("+me.phone+")\nBuyer City: "+addr+"\nAmount: "+money(d.weight*rates[d.cat])+"\n\nSeller, please share the pickup city and location with the buyer.";
-if(confirm("Send a WhatsApp message to the seller?"))window.open(waLink(d.phone,msg));
-alert("Order confirmed. The seller has been notified.");}
-function sellerReply(i){var o=orders[i];
-var place=prompt("Seller, where should the buyer come for pickup? Enter city and location.",o.pickup||o.city);if(!place)return;
-o.pickup=place;o.status="Pickup Location Shared";save();render();
-var msg="EcoCycle - Pickup Location Shared\n\nItem: "+o.item+"\nPickup City and Location: "+place+"\nSeller: "+o.seller+" ("+o.sphone+")\nAmount: "+money(o.amount)+"\n\nBuyer, please come to this location for pickup.";
-if(confirm("Send the pickup location to the buyer on WhatsApp?"))window.open(waLink(o.bphone,msg));}
+var msg="EcoCycle - Buyer Accepted Your Listing\n\nItem: "+d.title+"\nWeight: "+d.weight+" kg\nAmount: "+money(d.weight*rates[d.cat])+"\nBuyer: "+me.name+" ("+me.phone+")\nBuyer will come to your pickup location: "+d.pickup+"\n\nSeller, please keep the material ready.";
+window.open(waLink(d.phone,msg),"_blank");}
+
 function complete(i){orders[i].status="Completed";save();render();}
 function del(i){if(confirm("Delete this listing?")){items.splice(i,1);save();render();}}
+
 function render(){
 document.getElementById("userBox").innerHTML=me.role+": "+me.name+" ";
 document.getElementById("heroText").innerHTML="Welcome, "+me.name+" ("+me.role+").";
 document.getElementById("profile").innerHTML="<h2>My Profile</h2><div class='box'><b>Name:</b> "+me.name+"<br><b>Role:</b> "+me.role+"<br><b>Username:</b> "+me.username+"<br><b>Mobile:</b> "+me.phone+"<br><b>Email:</b> "+(me.email||"-")+"<br><b>City:</b> "+me.city+"</div>";
 document.getElementById("sellCard").style.display=me.role=="Seller"?"block":"none";
 document.getElementById("notiTitle").innerHTML=me.role+" Notifications";
-var nh="";for(var i=0;i<notis.length;i++)if(notis[i].forRole==me.role)nh+="<div class='noti'><b>"+notis[i].msg+"</b><br>"+notis[i].detail+"</div>";
+var nh="";
+for(var i=0;i<notis.length;i++){
+if(notis[i].forRole!=me.role)continue;
+if(notis[i].toUser&&notis[i].toUser!=me.username)continue;
+nh+="<div class='noti'><b>"+notis[i].msg+"</b><br>"+notis[i].detail+"</div>";}
 document.getElementById("notiList").innerHTML=nh||"No notifications yet.";
 var q=document.getElementById("search").value.toLowerCase(),lh="";
 for(var i=0;i<items.length;i++){var d=items[i];
 if(q&&(d.title+d.seller+d.city+d.cat).toLowerCase().indexOf(q)<0)continue;
-lh+="<div class='item'><div class='thumb'>"+d.cat.toUpperCase()+"</div><span class='badge'>"+d.cat.toUpperCase()+"</span><h3 style='margin:9px 0'>"+d.title+"</h3><p style='color:#666;font-size:13px'>Weight: "+d.weight+" kg | "+money(rates[d.cat])+"/kg</p><div class='box'><b>Seller Details</b><br>Name: "+d.seller+"<br>Mobile: "+d.phone+"<br>Email: "+(d.email||"-")+"<br>City: "+d.city+"<br>Pickup Location: "+d.pickup+"</div><div class='price'>"+money(d.weight*rates[d.cat])+"</div>";
+lh+="<div class='item'><div class='thumb'>"+d.cat.toUpperCase()+"</div><span class='badge'>"+d.cat.toUpperCase()+"</span><h3 style='margin:9px 0'>"+d.title+"</h3>"
++"<p style='color:#666;font-size:13px'>Weight: "+d.weight+" kg | "+money(rates[d.cat])+"/kg</p>"
++"<div class='box'><b>Seller Details</b><br>Name: "+d.seller+"<br>Mobile: "+d.phone+"<br>Email: "+(d.email||"-")+"<br>City: "+d.city+"</div>"
++"<div class='pickupBox'><b>Pickup Location (Seller Decided)</b><br>"+d.pickup+"</div>"
++"<div class='price'>"+money(d.weight*rates[d.cat])+"</div>";
 if(me.role=="Buyer")lh+="<button class='orange' onclick='buy("+i+")'>Accept / Buy Now</button>";
 if(me.role=="Seller"&&d.su==me.username)lh+="<button onclick='del("+i+")' style='width:100%;background:#ffecec;color:#c62828'>Delete Listing</button>";
 lh+="</div>";}
 document.getElementById("list").innerHTML=lh||"No listings found.";
-var oh="";for(var i=0;i<orders.length;i++){var o=orders[i];
+var oh="";
+for(var i=0;i<orders.length;i++){var o=orders[i];
 if(me.role=="Seller"&&o.su!=me.username)continue;
 if(me.role=="Buyer"&&o.bu!=me.username)continue;
-oh+="<div class='order'><b>"+o.item+"</b> - "+o.status+"<br>"+o.weight+" kg | Amount: <b>"+money(o.amount)+"</b><br><b>Seller:</b> "+o.seller+" ("+o.sphone+")<br><b>Buyer:</b> "+o.buyer+" ("+o.bphone+")<br>Buyer City: "+o.addr+"<br><b>Pickup City and Location: "+o.pickup+"</b><div class='btns'>";
-if(me.role=="Seller")oh+="<button class='wa' onclick='sellerReply("+i+")'>Send Pickup City to Buyer</button><button class='green' onclick='complete("+i+")'>Mark Completed</button>";
-if(me.role=="Buyer")oh+="<button class='wa' onclick='window.open(\""+waLink(o.sphone,"EcoCycle: I am coming to collect "+o.item+". Please confirm the pickup location.")+"\")'>WhatsApp to Seller</button>";
+oh+="<div class='order'><b>"+o.item+"</b> - "+o.status+"<br>"+o.weight+" kg | Amount: <b>"+money(o.amount)+"</b>"
++"<br><b>Seller:</b> "+o.seller+" ("+o.sphone+")<br><b>Buyer:</b> "+o.buyer+" ("+o.bphone+")"
++"<br><b>Pickup Location (Seller Decided): "+o.pickup+"</b><div class='btns'>";
+if(me.role=="Seller")oh+="<button class='wa' onclick='window.open(\""+waLink(o.bphone,"EcoCycle: Your order for "+o.item+" is ready. Please come to "+o.pickup+" for pickup.")+"\")'>WhatsApp to Buyer</button><button class='green' onclick='complete("+i+")'>Mark Completed</button>";
+if(me.role=="Buyer")oh+="<button class='wa' onclick='window.open(\""+waLink(o.sphone,"EcoCycle: I accepted "+o.item+". I will come to "+o.pickup+" for pickup.")+"\")'>WhatsApp to Seller</button>";
 oh+="</div></div>";}
 document.getElementById("orderList").innerHTML=oh||"No orders yet.";
 var kg=0,val=0;for(var i=0;i<items.length;i++){kg+=items[i].weight;val+=items[i].weight*rates[items[i].cat];}
