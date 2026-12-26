@@ -49,7 +49,7 @@ footer{background:linear-gradient(90deg,#14532d,#1b7a43);color:#dcfce7;text-alig
 
 <div id="authBox" class="card" style="max-width:540px;margin:25px auto">
 <h2 id="authTitle" style="text-align:center;font-size:30px">Welcome Back</h2>
-<p style="text-align:center;color:#4b7a5c">Login to buy or sell recyclable waste</p>
+<p id="authSub" style="text-align:center;color:#4b7a5c">Login to buy or sell recyclable waste</p>
 <div class="tabs"><button id="tabSeller" onclick="setRole('seller')">🧑‍🌾 Seller</button>
 <button id="tabBuyer" onclick="setRole('buyer')">🏭 Buyer</button></div>
 <div id="regFields" class="hidden">
@@ -58,9 +58,13 @@ footer{background:linear-gradient(90deg,#14532d,#1b7a43);color:#dcfce7;text-alig
 <input id="uaddress" placeholder="📍 Address / Location"></div>
 <input id="uemail" placeholder="✉️ Email Address">
 <input id="upass" type="password" placeholder="🔒 Password">
+<div id="forgotFields" class="hidden">
+<input id="fphone" placeholder="📱 Your Registered WhatsApp Number">
+<input id="fpass" type="password" placeholder="🔑 Create New Password"></div>
 <button id="submitBtn" onclick="submitAuth()">Login</button>
 <button class="gray" id="toggleBtn" onclick="toggleAuth()">New user? Create Account</button>
-<p id="msg" style="color:#dc2626;text-align:center"></p></div>
+<p style="text-align:center"><a href="#" id="forgotLink" onclick="toggleForgot();return false" style="color:#16a34a;font-weight:900;text-decoration:none">🔑 Forgot Password?</a></p>
+<p id="msg" style="color:#dc2626;text-align:center;font-weight:700"></p></div>
 
 <div id="appBox" class="hidden">
 <div class="card profile"><div style="display:flex;gap:15px;align-items:center">
@@ -84,7 +88,7 @@ footer{background:linear-gradient(90deg,#14532d,#1b7a43);color:#dcfce7;text-alig
 
 <script>
 const DB="https://ecocycle-75440-default-rtdb.asia-southeast1.firebasedatabase.app";
-let role="seller",isReg=false,filterCat="All",listingsData={};
+let role="seller",isReg=false,isForgot=false,filterCat="All",listingsData={};
 let me=JSON.parse(sessionStorage.getItem("ecoMe")||"null");
 const $=id=>document.getElementById(id);
 const icons={All:"♻️",Plastic:"🧴",Metal:"🔩",Paper:"📰","E-Waste":"💻",Glass:"🍾",Other:"📦"};
@@ -96,19 +100,37 @@ async function dbPatch(p,d){await fetch(DB+p+".json",{method:"PATCH",body:JSON.s
 const newId=()=>Date.now()+"_"+Math.random().toString(36).slice(2,7);
 const esc=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function setRole(r){role=r;$("tabSeller").className=r=="seller"?"on":"";$("tabBuyer").className=r=="buyer"?"on":""}
-function toggleAuth(){isReg=!isReg;$("regFields").classList.toggle("hidden",!isReg);
+function showMsg(t,ok){$("msg").textContent=t;$("msg").style.color=ok?"#16a34a":"#dc2626"}
+function toggleAuth(){if(isForgot){toggleForgot();return}
+isReg=!isReg;$("regFields").classList.toggle("hidden",!isReg);
 $("authTitle").textContent=isReg?"Create Account":"Welcome Back";
 $("submitBtn").textContent=isReg?"Register":"Login";
-$("toggleBtn").textContent=isReg?"Already registered? Login":"New user? Create Account"}
-async function submitAuth(){$("msg").textContent="Please wait...";
+$("toggleBtn").textContent=isReg?"Already registered? Login":"New user? Create Account";showMsg("")}
+function toggleForgot(){isForgot=!isForgot;isReg=false;
+$("regFields").classList.add("hidden");
+$("forgotFields").classList.toggle("hidden",!isForgot);
+$("upass").classList.toggle("hidden",isForgot);
+$("authTitle").textContent=isForgot?"🔑 Forgot Password":"Welcome Back";
+$("authSub").textContent=isForgot?"Enter your registered email and WhatsApp number":"Login to buy or sell recyclable waste";
+$("submitBtn").textContent=isForgot?"Change My Password":"Login";
+$("toggleBtn").textContent="New user? Create Account";
+$("forgotLink").textContent=isForgot?"← Back to Login":"🔑 Forgot Password?";showMsg("")}
+async function submitAuth(){showMsg("Please wait...");
 let users=await dbGet("/users")||{},email=$("uemail").value.trim().toLowerCase(),pass=$("upass").value;
+if(isForgot){
+let phone=$("fphone").value.replace(/\D/g,""),newPass=$("fpass").value;
+if(!email||!phone||!newPass){showMsg("Please fill Email, WhatsApp Number and New Password");return}
+let u=Object.values(users).find(x=>x.email==email&&x.phone==phone&&x.role==role);
+if(!u){showMsg("Email or WhatsApp number is wrong, or wrong Seller/Buyer tab");return}
+await dbPatch("/users/"+u.id,{pass:newPass});
+toggleForgot();showMsg("✅ Password changed successfully. Now login with your new password.",true);return}
 if(isReg){
-if(!$("uname").value.trim()||!$("uphone").value.trim()||!email||!pass){$("msg").textContent="Please fill all fields";return}
-if(Object.values(users).some(u=>u.email==email&&u.role==role)){$("msg").textContent="Already registered. Please login.";return}
+if(!$("uname").value.trim()||!$("uphone").value.trim()||!email||!pass){showMsg("Please fill all fields");return}
+if(Object.values(users).some(u=>u.email==email&&u.role==role)){showMsg("Already registered. Please login.");return}
 me={id:newId(),role:role,name:$("uname").value.trim(),phone:$("uphone").value.replace(/\D/g,""),address:$("uaddress").value.trim(),email:email,pass:pass};
 await dbPut("/users/"+me.id,me);
 }else{me=Object.values(users).find(u=>u.email==email&&u.pass==pass&&u.role==role);
-if(!me){$("msg").textContent="Wrong email/password, or wrong Seller/Buyer tab";return}}
+if(!me){showMsg("Wrong email/password, or wrong Seller/Buyer tab");return}}
 sessionStorage.setItem("ecoMe",JSON.stringify(me));showApp()}
 function logout(){sessionStorage.removeItem("ecoMe");location.reload()}
 function showApp(){$("authBox").classList.add("hidden");$("appBox").classList.remove("hidden");
